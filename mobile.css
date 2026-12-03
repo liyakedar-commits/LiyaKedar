@@ -389,7 +389,8 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-about-mobile] > div:nth-child(4) { margin-top: auto; margin-bottom: auto; }
   div[data-about-mobile] > div:nth-child(3) > div { margin-top: 0 !important; display: block; }
 
-  div[data-about-header] { border-bottom: 2px solid #0D2565; }
+  /* about: the header rule sits 16px in from the sides, like every other page */
+  div[data-about-header] { border-bottom: none !important; background: linear-gradient(#0D2565,#0D2565) center bottom / calc(100% - 32px) 2px no-repeat, #F8F8F6 !important; }
   div[data-about-header] + div[style*="height: 2px"] { display: none !important; }
 
   /* hopp: the four template screens become a sideways loop */
