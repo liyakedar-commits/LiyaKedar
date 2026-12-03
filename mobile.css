@@ -176,6 +176,8 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-fm-desc] { display: block !important; font-family: 'Authentic Sans 90', sans-serif; font-size: 16px; line-height: 1.35; color: #0D2565; }
   div[data-fm-nav] { display: flex !important; height: 56px; box-sizing: border-box; padding: 0 16px; align-items: center; justify-content: space-between; background: linear-gradient(#0D2565,#0D2565) center top / calc(100% - 32px) 2px no-repeat, #F8F8F6; margin-top: 24px; }
   div[data-fm-nav] a { display: flex; align-items: center; padding: 10px 0; }
+  /* arrows sit in from the edges, with room below them before the end of the page */
+  div[data-fm-nav] { height: auto !important; padding: 18px 32px calc(44px + env(safe-area-inset-bottom, 0px)) !important; }
   /* rules stay 2px, as on desktop */
   div[style*="height: 2px"] { height: 2px !important; }
   div[style*="position: sticky"][style*="top: 0px"] { border-bottom-width: 2px !important; }
