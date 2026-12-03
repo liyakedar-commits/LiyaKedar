@@ -523,8 +523,12 @@
   var ICONS = {
     fetch: { vb: [-8, -8, 299, 222], draw: function (m, s) {
       return rect(m, 0, 0, 283, 206, 0, s) + rect(m, 24, 128, 235, 42, 0, s); } },
-    hopp: { vb: [0, 0, 23, 46], draw: function (m, s, d) {
-      return rect(m, 1, 1, 21, 44, 5.6, s) + rect(m, 7.6, 3.9, 7.8, 3.4, 1.7, Math.max(1, Math.round(1.5 * d))); } },
+    // traced from Liya's Group 189 drawing (725x1509): corner radius 0.185w, notch 0.30w x 0.043h
+    hopp: { vb: [0, 0, 24, 47.2], draw: function (m, s, d) {
+      var t = Math.max(1, Math.round(1 * d)); // 1px line, frame and window alike
+      // the outer frame is a touch heavier, grown outward so the inside keeps its size
+      var t2 = Math.max(2, Math.round(1.5 * d)), e = (t2 - t) / 2 / m.k;
+      return rect(m, 1 - e, 1 - e, 22 + 2 * e, 46.2 + 2 * e, 4.07 + e, t2) + rect(m, 8.67, 4.3, 6.66, 1.98, 0.99, t); } },
     hibi: { vb: [-1, -1, 227, 226], draw: function (m, s) {
       // the fan sits at 80% around the square's centre, so it keeps air from the edges
       var f = 0.8;
