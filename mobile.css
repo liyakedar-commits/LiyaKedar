@@ -382,6 +382,11 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-about-header] { border-bottom: 2px solid #0D2565; }
   div[data-about-header] + div[style*="height: 2px"] { display: none !important; }
 
+  /* hibi: the top three screens become a sideways loop like the row below */
+  body.hibi-topm div[data-hibi-top] { display: none !important; }
+  div[data-hibi-topm] { grid-column: 1 / -1; grid-row: 1; margin: 0 -16px !important; width: 100vw !important; max-width: none !important; overflow: hidden; padding: 6px 0 10px !important; }
+  div[data-hibi-topm-track] { display: flex; align-items: flex-start; width: max-content; animation: hibiScreens 40s linear infinite; }
+  div[data-hibi-topm-cell] { flex: none; width: 186px; margin-right: 26px; }
   /* hibi icons on a phone: back to the still 3-column grid (no loop) */
   div[style*="repeat(5"] > div[data-hibi-icons] { margin: 42px 0 42px !important; width: auto !important; overflow: visible !important; }
   div[data-hibi-icons] > div {

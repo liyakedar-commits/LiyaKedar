@@ -646,19 +646,20 @@
         // keep the text close to the image above it (same 14px as Fetch)
         var snug = function () {
           // bottom of the lowest picture actually seen inside the first block
-          var low = 0, media = first.querySelectorAll('img, video, iframe, dc-import');
-          if (/^(IMG|VIDEO)$/.test(first.tagName)) media = [first];
+          var ref = first.getBoundingClientRect().height ? first : (d.previousElementSibling || first);
+          var low = 0, media = ref.querySelectorAll('img, video, iframe, dc-import');
+          if (/^(IMG|VIDEO)$/.test(ref.tagName)) media = [ref];
           for (var j = 0; j < media.length; j++) {
             var r = media[j].getBoundingClientRect();
             if (r.height < 40 || r.width < 40) continue;
             var b = r.bottom, a = media[j].parentElement;
-            while (a && a !== first.parentElement) {
+            while (a && a !== ref.parentElement) {
               if (getComputedStyle(a).overflowY !== 'visible') b = Math.min(b, a.getBoundingClientRect().bottom);
               a = a.parentElement;
             }
             low = Math.max(low, b);
           }
-          if (!low) low = first.getBoundingClientRect().bottom;
+          if (!low) low = ref.getBoundingClientRect().bottom;
           var gap = d.getBoundingClientRect().top - low;
           var mt = parseFloat(getComputedStyle(d).marginTop) || 0;
           if (Math.abs(gap - 14) > 1) d.style.setProperty('margin-top', (mt + 14 - gap) + 'px', 'important');
@@ -682,4 +683,47 @@
   }
   var tries = 0;
   var id = setInterval(function () { tries++; if (build() || tries > 40) clearInterval(id); }, 250);
+})();
+
+/* hibi on a phone: the three top screens run as a sideways loop, the same size
+   and pace as the screens row further down, instead of three small phones */
+(function () {
+  if (!window.matchMedia('(max-width: 700px)').matches) return;
+  var tries = 0;
+  var id = setInterval(function () {
+    tries++;
+    var top = document.querySelector('[data-hibi-top]');
+    if (top && top.children.length >= 3 && !document.querySelector('[data-hibi-topm]')) {
+      clearInterval(id);
+      var box = document.createElement('div');
+      box.setAttribute('data-hibi-topm', '');
+      var track = document.createElement('div');
+      track.setAttribute('data-hibi-topm-track', '');
+      for (var r = 0; r < 2; r++) {
+        for (var i = 0; i < top.children.length; i++) {
+          var cell = document.createElement('div');
+          cell.setAttribute('data-hibi-topm-cell', '');
+          var dev = top.children[i].querySelector('[data-hibi-device]');
+          if (!dev) continue;
+          var c = dev.cloneNode(true);
+          c.style.width = '100%';
+          cell.appendChild(c);
+          track.appendChild(cell);
+        }
+      }
+      box.appendChild(track);
+      top.parentNode.insertBefore(box, top.nextSibling);
+      // the project text follows the screens, not the hidden original row
+      var desc = document.querySelector('[data-fm-desc]');
+      if (desc && desc.previousElementSibling === top) top.parentNode.insertBefore(desc, box.nextSibling);
+      document.body.classList.add('hibi-topm');
+      var vids = box.querySelectorAll('video');
+      for (var v = 0; v < vids.length; v++) {
+        vids[v].muted = true; vids[v].loop = true; vids[v].playsInline = true;
+        vids[v].setAttribute('muted', ''); vids[v].setAttribute('playsinline', '');
+        try { var pr = vids[v].play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+      }
+    }
+    if (tries > 40) clearInterval(id);
+  }, 250);
 })();
