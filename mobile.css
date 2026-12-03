@@ -128,7 +128,6 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-vccollage] > div { grid-template-columns: minmax(0,1fr) !important; }
   div[data-vccollage], div[data-vccollage] div { gap: 12px !important; }
   div[data-vccollage] > div > div { grid-column: auto !important; }
-  div[data-vccollage] [data-vcpair] { grid-template-columns: minmax(0,1fr) !important; }
   div[data-vcfill] { flex: none !important; }
   div[data-vcfill] > img { position: static !important; height: auto !important; }
   .hopp-textcol > :nth-child(4),
@@ -382,6 +381,33 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-about-header] { border-bottom: 2px solid #0D2565; }
   div[data-about-header] + div[style*="height: 2px"] { display: none !important; }
 
+  /* hopp: the four template screens become a sideways loop */
+  body.hopp-loop div:has(> div[data-hopp-grid]) { height: auto !important; margin: 0 -16px !important; width: 100vw !important; overflow: hidden !important; clip-path: none !important; padding: 4px 0 36px !important; }
+  body.hopp-loop div[data-hopp-grid] { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 24px !important; width: max-content !important; padding-left: 16px; will-change: transform; }
+  body.hopp-loop div[data-hopp-grid] > div[data-hopp-screen] { width: 200px !important; box-shadow: 0 12px 30px rgba(13,37,101,0.14) !important; }
+  /* hopp: the visual-content collage on a phone is one two-column grid - wide
+     pieces span the row, the small cards sit side by side in pairs */
+  div[data-vccollage] { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; align-items: start !important; }
+  div[data-vccollage] div:not([data-vcfill]) { display: contents !important; }
+  div[data-vccollage] img, div[data-vccollage] [data-vcfill] { grid-column: auto / span 1 !important; width: 100% !important; margin: 0 !important; }
+  div[data-vccollage] [data-vcfill] > img { grid-column: auto !important; }
+  div[data-vccollage] img[src*="tennis-wide"] { order: 1; grid-column: 1 / -1 !important; }
+  div[data-vccollage] img[src*="racket"] { order: 2; }
+  div[data-vccollage] img[src*="running-pair"] { order: 3; }
+  /* music together: the TicketNest page beside Soul / Country, then sax + hip-hop */
+  div[data-vccollage] [data-vcfill]:has(img[src*="ticketnest"]) { order: 4; grid-column: 1 !important; grid-row: span 2; align-self: stretch !important; height: 100%; }
+  div[data-vccollage] [data-vcfill]:has(img[src*="ticketnest"]) > img { position: absolute !important; inset: 0; height: 100% !important; object-fit: cover; object-position: top; }
+  div[data-vccollage] img[src*="soul"] { order: 5; grid-column: 2 !important; }
+  div[data-vccollage] img[src*="country"] { order: 6; grid-column: 2 !important; }
+  div[data-vccollage] img[src*="sax"] { order: 7; aspect-ratio: 0.77; object-fit: cover; }
+  div[data-vccollage] img[src*="hiphop"] { order: 8; aspect-ratio: 0.77; object-fit: cover; object-position: 0% center; }
+  div[data-vccollage] img[src*="blog-man"] { order: 9; }
+  div[data-vccollage] img[src*="blog-woman"] { order: 10; }
+  div[data-vccollage] [data-vcfill]:has(img[src*="services-nora"]) { order: 11; grid-column: 1 / -1 !important; }
+  div[data-vccollage] img[src*="coffee"] { order: 12; }
+  div[data-vccollage] [data-vcfill]:has(img[src*="lumi"]) { order: 13; align-self: stretch !important; }
+  div[data-vccollage] [data-vcfill]:has(img[src*="lumi"]) > img { position: absolute !important; inset: 0; height: 100% !important; object-fit: cover; object-position: top; }
+  div[data-vccollage] img[src*="sofa"] { order: 14; grid-column: 1 / -1 !important; }
   /* hibi: the top three screens become a sideways loop like the row below */
   body.hibi-topm div[data-hibi-top] { display: none !important; }
   div[data-hibi-topm] { grid-column: 1 / -1; grid-row: 1; margin: 0 -16px !important; width: 100vw !important; max-width: none !important; overflow: hidden; padding: 6px 0 10px !important; }

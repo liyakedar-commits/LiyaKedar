@@ -727,3 +727,35 @@
     if (tries > 40) clearInterval(id);
   }, 250);
 })();
+
+/* hopp on a phone: the four template screens run as a sideways loop (like the
+   hibi screens) instead of a small 2x2 grid. The screens stay where React put
+   them; the row just drifts left and the screen that leaves on the left is
+   moved to the back of the line with the flex `order`. */
+(function () {
+  if (!window.matchMedia('(max-width: 700px)').matches) return;
+  var SPEED = 16, GAP = 24; // px per second, like the hibi rows
+  var tries = 0;
+  var id = setInterval(function () {
+    tries++;
+    var grid = document.querySelector('[data-hopp-grid]');
+    var screens = grid ? grid.querySelectorAll('[data-hopp-screen]') : [];
+    if (screens.length >= 4) {
+      clearInterval(id);
+      document.body.classList.add('hopp-loop');
+      var x = 0, last = performance.now(), seq = [].slice.call(screens);
+      seq.forEach(function (s, i) { s.style.order = i; });
+      var n = seq.length;
+      var tick = function (now) {
+        var dt = Math.min(100, now - last); last = now;
+        x -= SPEED * dt / 1000;
+        var first = seq[0], w = first.getBoundingClientRect().width + GAP;
+        if (w > GAP && -x >= w) { x += w; seq.push(seq.shift()); seq.forEach(function (s, i) { s.style.order = i; }); }
+        grid.style.transform = 'translate3d(' + x + 'px,0,0)';
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    if (tries > 60) clearInterval(id);
+  }, 250);
+})();
