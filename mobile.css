@@ -360,8 +360,12 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   /* home: no welcome text on a phone - the projects start right under the header */
   div[data-hero] { display: none !important; }
   /* home cards: subtitle and tags get room for their descenders */
+  /* home: like the project pages, nothing runs edge to edge - the header rule,
+     the pictures and the dividing lines all sit 16px in from the sides */
+  div[data-home-header] { border-bottom: none !important; background: linear-gradient(#0D2565,#0D2565) center bottom / calc(100% - 32px) 2px no-repeat, #F8F8F6 !important; }
+  div[data-grid] { padding: 0 16px !important; box-sizing: border-box !important; }
   /* home cards: the same title block as the project pages - name 20, type 15, tags 13 */
-  div[data-grid] > a > div:last-child { padding: 16px 16px 18px !important; }
+  div[data-grid] > a > div:last-child { padding: 16px 0 18px !important; }
   div[data-grid] > a > div:last-child > div:nth-child(1) { font-size: 20px !important; line-height: 1.1 !important; }
   div[data-grid] > a > div:last-child > div:nth-child(2) { font-size: 15px !important; line-height: 1.3 !important; margin-top: 4px !important; padding: 0 0 1px !important; }
   div[data-grid] > a > div:last-child > div:nth-child(3) { font-size: 13px !important; line-height: 1.4 !important; margin-top: 8px !important; padding: 0 0 1px !important; }
