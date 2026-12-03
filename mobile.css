@@ -358,6 +358,8 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   /* about: smaller type - intro 18, links 16, degree/city 14 */
   /* home: no welcome text on a phone - the projects start right under the header */
   div[data-hero] { display: none !important; }
+  /* home: the header already draws its 2px rule - drop the extra 2px bar under it */
+  div[data-home-header] + div[style*="height: 2px"], div[data-hero] + div[style*="height: 2px"] { display: none !important; }
   div[data-about-mobile] { padding-top: 16px !important; }
   div[data-about-mobile] > div:nth-child(1) { font-size: 18px !important; line-height: 1.25 !important; padding: 0 !important; margin-bottom: -8px; }
   div[data-about-mobile] > div:nth-child(4) { font-size: 16px !important; gap: 10px !important; }
