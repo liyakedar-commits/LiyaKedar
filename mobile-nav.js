@@ -566,3 +566,120 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
   [50, 200, 500, 1000, 2000, 3500].forEach(function (t) { setTimeout(size, t); });
 })();
+
+/* Phone project layout (all project pages): the project name, subtitle and tags
+   open the page, the description follows the first image, and previous / next
+   arrows close it. Fetch carries this markup in its own page; the other project
+   pages get it built here from their desktop info strip. */
+(function () {
+  if (!window.matchMedia('(max-width: 700px)').matches) return;
+  var ORDER = ['fetch', 'hopp', 'happened', 'hibi', 'eden'];
+  var URLS = {
+    fetch: ['Project-Fetch.dc.html', '/fetch/'], hopp: ['Project-Hopp.dc.html', '/hopp/'],
+    happened: ['Project-Happened.dc.html', '/heres-how-it-happened/'],
+    hibi: ['Project-Hibi.dc.html', '/hibi/'], eden: ['Project-Eden.dc.html', '/eden-cinema/']
+  };
+  var NAMES = { fetch: 'Fetch', hopp: 'Hopp by Wix', happened: "Here's How It Happened", hibi: 'Hibi', eden: 'Eden Cinema' };
+  var ARROW = '<svg viewBox="0 0 38 34" style="width:24px;height:auto;display:block%T"><path d="M0 16.5505H35M19.6289 1.38379L35 16.5505L19.6289 31.7171" fill="none" stroke="#0D2565" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
+  function visual(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    var r = el.getBoundingClientRect();
+    if (r.width < 40 || r.height < 40 || r.left < -1000) return false;
+    return !!el.querySelector('img, video, dc-import, iframe') || /^(IMG|VIDEO)$/.test(el.tagName);
+  }
+  function build() {
+    var strip = document.querySelector('.fx-strip');
+    var foot = document.querySelector('div[data-nav-page]');
+    if (!strip || !foot) return false;
+    document.body.classList.add('fm-on');
+    if (document.querySelector('[data-fm-title]')) return true; // fetch: already in the page
+    var here = foot.getAttribute('data-nav-page');
+    var slug = !/\.dc\.html$/i.test(location.pathname);
+    var head = strip.querySelector('.fx-head');
+    var lines = head ? head.querySelectorAll(':scope > div > div') : [];
+    var tags = strip.querySelector('.fx-tags');
+    var desc = strip.querySelector('.fx-desc');
+    // name, subtitle, tags
+    var t = document.createElement('div');
+    t.setAttribute('data-fm-title', '');
+    t.innerHTML = '<div style="font-family:\'Authentic Sans 130\',sans-serif;text-transform:uppercase"></div>' +
+      '<div style="font-family:\'Authentic Sans 90\',sans-serif"></div><div data-fm-tags></div>';
+    t.children[0].textContent = lines[0] ? lines[0].textContent.trim() : '';
+    t.children[1].textContent = lines[1] ? lines[1].textContent.trim() : '';
+    t.children[2].textContent = tags ? tags.textContent.trim() : '';
+    strip.parentNode.insertBefore(t, strip);
+    // description right after the first image of the page
+    if (desc) {
+      var d = document.createElement('div');
+      d.setAttribute('data-fm-desc', '');
+      var p = document.createElement('p'); p.style.margin = '0';
+      p.textContent = desc.textContent.replace(/\s+/g, ' ').trim();
+      d.appendChild(p);
+      var main = strip.nextElementSibling, first = null;
+      var kidsOf = function (box, out) {
+        out = out || [];
+        for (var i = 0; box && i < box.children.length; i++) {
+          var k = box.children[i];
+          if (k.matches('[data-fm-title], [data-fm-desc], [data-fm-nav]')) continue;
+          if (getComputedStyle(k).display === 'contents') kidsOf(k, out); else out.push(k);
+        }
+        return out;
+      };
+      var box = main;
+      for (var depth = 0; depth < 6; depth++) {
+        var vis = kidsOf(box).filter(visual);
+        if (!vis.length) break;
+        vis.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+        first = vis[0];
+        // a column that holds several visuals: look inside it for the first one
+        var inner = kidsOf(first).filter(visual);
+        if (inner.length < 2) break;
+        var r0 = inner[0].getBoundingClientRect(), r1 = inner[1].getBoundingClientRect();
+        if (r1.top < r0.bottom - 2) break; // side by side: it is one row, keep it whole
+        box = first;
+      }
+      if (first) {
+        d.style.setProperty('order', getComputedStyle(first).order, 'important');
+        first.parentNode.insertBefore(d, first.nextSibling);
+        // keep the text close to the image above it (same 14px as Fetch)
+        var snug = function () {
+          // bottom of the lowest picture actually seen inside the first block
+          var low = 0, media = first.querySelectorAll('img, video, iframe, dc-import');
+          if (/^(IMG|VIDEO)$/.test(first.tagName)) media = [first];
+          for (var j = 0; j < media.length; j++) {
+            var r = media[j].getBoundingClientRect();
+            if (r.height < 40 || r.width < 40) continue;
+            var b = r.bottom, a = media[j].parentElement;
+            while (a && a !== first.parentElement) {
+              if (getComputedStyle(a).overflowY !== 'visible') b = Math.min(b, a.getBoundingClientRect().bottom);
+              a = a.parentElement;
+            }
+            low = Math.max(low, b);
+          }
+          if (!low) low = first.getBoundingClientRect().bottom;
+          var gap = d.getBoundingClientRect().top - low;
+          var mt = parseFloat(getComputedStyle(d).marginTop) || 0;
+          if (Math.abs(gap - 14) > 1) d.style.setProperty('margin-top', (mt + 14 - gap) + 'px', 'important');
+        };
+        snug(); setTimeout(snug, 600); setTimeout(snug, 2000);
+      } else if (main) main.insertBefore(d, main.firstChild);
+    }
+    // previous / next at the end
+    var i = ORDER.indexOf(here);
+    if (i >= 0) {
+      var prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
+      var n = document.createElement('div');
+      n.setAttribute('data-fm-nav', '');
+      n.innerHTML = '<span style="display:flex;flex:1;justify-content:space-between">' +
+        '<a href="' + URLS[prev][slug ? 1 : 0] + '" aria-label="Previous project: ' + NAMES[prev] + '">' + ARROW.replace('%T', ';transform:scaleX(-1)') + '</a>' +
+        '<a href="' + URLS[next][slug ? 1 : 0] + '" aria-label="Next project: ' + NAMES[next] + '">' + ARROW.replace('%T', '') + '</a></span>';
+      if (main.contains(foot)) main.parentNode.insertBefore(n, main.nextSibling);
+      else foot.parentNode.insertBefore(n, foot);
+    }
+    return true;
+  }
+  var tries = 0;
+  var id = setInterval(function () { tries++; if (build() || tries > 40) clearInterval(id); }, 250);
+})();

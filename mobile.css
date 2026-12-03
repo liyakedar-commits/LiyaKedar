@@ -1,3 +1,4 @@
+@font-face { font-family: 'Merriweather'; src: url("assets/fonts/merriweather-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: block; }
 /* Mobile layer (<=700px). Desktop keeps its inline styles untouched;
    these overrides only switch on for phone widths. */
 
@@ -45,14 +46,15 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[style*="bottom: 84px"],
   div[style*="bottom: 74px"] { display: none !important; }
 
-  /* home: the full welcome sentence, centred, as one continuous block */
+  /* home: the welcome sentence, left-aligned and compact */
   h1 {
     display: block !important;
-    text-align: center !important;
-    font-size: clamp(19px, min(6.9vw, 3.15vh), 34px) !important;
-    line-height: 1.22 !important;
+    text-align: left !important;
+    font-size: clamp(17px, 5vw, 22px) !important;
+    line-height: 1.2 !important;
     text-wrap: pretty;
   }
+  div[data-hero] { padding: 20px 16px 22px !important; }
   h1 > span { display: inline !important; white-space: normal !important; }
   h1 > span:nth-child(1)::after { content: "\00a0"; }
 
@@ -137,28 +139,61 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-dots] { display: none !important; }
   div[data-hero] { order: 0 !important; }
 
+  /* phone header: one 56px bar on every page, the name a little smaller and
+     centred on the same line as the menu button (which sits at 6px + 44px) */
+  div[style*="position: sticky"][style*="top: 0px"][style*="justify-content: space-between"],
+  div[data-home-header], div[data-about-header] {
+    height: 56px !important; flex: 0 0 56px !important; min-height: 0 !important;
+    align-items: center !important; padding-left: 16px !important; box-sizing: border-box !important;
+  }
+  div[style*="position: sticky"][style*="top: 0px"][style*="justify-content: space-between"] > a:first-child,
+  div[data-home-header] > a:first-child, div[data-about-header] > a:first-child {
+    font-size: 23px !important; line-height: 1 !important; transform: translateY(1px);
+  }
+  .fx-strip { top: 55px !important; }
+  /* the header's right-hand link (ABOUT / back to the projects) in the sans */
+  div[style*="position: sticky"][style*="top: 0px"][style*="justify-content: space-between"],
+  div[data-home-header], div[data-about-header] { padding-right: 16px !important; }
+  div[style*="position: sticky"][style*="top: 0px"][style*="justify-content: space-between"] > a:last-child,
+  div[data-home-header] > a:last-child, div[data-about-header] > a:last-child {
+    display: inline-block !important; font-size: 16px !important; line-height: 1 !important;
+    /* no hover swap on a phone: it stays in the sans, in capitals */
+    font-family: 'Authentic Sans 90', sans-serif !important; text-transform: uppercase !important;
+    letter-spacing: .5px !important; transform: none !important;
+  }
+  /* project pages (phone): name, subtitle and tags open the page, the description
+     follows the first image, previous / next arrows close it */
+  body.fm-on .fx-strip, body.fm-on div[data-nav-page], body.fm-on div[aria-hidden="true"][style*="height: 60px"] { display: none !important; }
+  body.fm-on div[style*="position: sticky"][style*="top: 0px"][style*="justify-content: space-between"] {
+    border-bottom: none !important;
+    background: linear-gradient(#0D2565,#0D2565) center bottom / calc(100% - 32px) 2px no-repeat, #F8F8F6 !important;
+  }
+  div[data-fm-title] { display: block !important; padding: 22px 16px 12px; text-align: left; color: #0D2565; }
+  div[data-fm-title] > div:first-child { font-size: 20px; line-height: 1.1; white-space: nowrap; }
+  div[data-fm-title] > div:nth-child(2) { font-size: 15px; margin-top: 4px; }
+  div[data-fm-tags] { font-family: 'Merriweather', serif; font-style: italic; font-size: 13px; line-height: 1.4; margin-top: 10px; }
+  body.fm-on .hopp-textcol[aria-hidden="true"] { display: none !important; }
+  div[data-fm-desc] { display: block !important; font-family: 'Authentic Sans 90', sans-serif; font-size: 16px; line-height: 1.35; color: #0D2565; }
+  div[data-fm-nav] { display: flex !important; height: 56px; box-sizing: border-box; padding: 0 16px; align-items: center; justify-content: space-between; background: linear-gradient(#0D2565,#0D2565) center top / calc(100% - 32px) 2px no-repeat, #F8F8F6; margin-top: 24px; }
+  div[data-fm-nav] a { display: flex; align-items: center; padding: 10px 0; }
   /* rules stay 2px, as on desktop */
   div[style*="height: 2px"] { height: 2px !important; }
   div[style*="position: sticky"][style*="top: 0px"] { border-bottom-width: 2px !important; }
-  div[data-grid] > a, div[data-grid] > div { display: none !important; }
-  div[data-grid][data-slide="0"] > a[href*="Project-Hopp"],
-  div[data-grid][data-slide="0"] > a[href$="/hopp/"],
-  div[data-grid][data-slide="1"] > a[href*="Eden"],
-  div[data-grid][data-slide="1"] > a[href$="/eden-cinema/"],
-  div[data-grid][data-slide="2"] > a[href*="Fetch"],
-  div[data-grid][data-slide="2"] > a[href$="/fetch/"],
-  div[data-grid][data-slide="3"] > a[href*="Happened"],
-  div[data-grid][data-slide="3"] > a[href$="/heres-how-it-happened/"],
-  div[data-grid][data-slide="4"] > a[href*="Hibi"],
-  div[data-grid][data-slide="4"] > a[href$="/hibi/"] { display: flex !important; }
+  /* home: every project in one scrolling column (the one-card deck is gone) */
+  div[data-grid] > a { display: flex !important; }
+  /* the header stays pinned while the projects scroll under it */
+  div[data-home-header] { position: sticky !important; top: 0; z-index: 20; border-bottom: 2px solid #0D2565; }
+  div[data-home-header] + div { display: none !important; }
+  /* project names get their full line height so the caps are never clipped */
+  div[data-grid] > a > div:last-child > div:nth-child(1) { line-height: 1.15 !important; overflow: visible !important; padding-bottom: 0 !important; margin-bottom: 4px !important; }
 
 
   /* the header stays pinned while the page scrolls */
   div[data-about-header] { position: sticky !important; top: 0; z-index: 20; }
 
   /* the ABOUT link is folded into the menu button (but stays inside the menu) */
-  body.has-mobile-nav a[href$="About.dc.html"],
-  body.has-mobile-nav a[href$="/about/"] { display: none !important; }
+  /* no menu button on a phone: the header keeps its ABOUT link, as on desktop */
+  #mnav-btn, #mnav-panel { display: none !important; }
   body.has-mobile-nav #mnav-panel a { display: block !important; }
 
   /* the card label keeps its desktop stack: name, discipline, tagline */
@@ -267,7 +302,6 @@ div[data-nav-page] > a.mnav-foot { display: none; }
 
   /* About: the desktop ticket card, the PROJECTS link and the project footer
      are desktop furniture - the phone gets a plain stack instead */
-  div[data-about-header] > a:nth-child(2) { display: none !important; }
   div[data-about-card] { display: none !important; }
   div[data-about-hero], div[data-about-rule="2"] { display: none !important; }
   div[data-about-foot] { display: none !important; }
@@ -321,36 +355,24 @@ div[data-nav-page] > a.mnav-foot { display: none; }
     width: 100% !important;
   }
 
-  /* about: the portrait sits smaller (the source is only 668px wide, so at
-     full width it read soft) and the header keeps its rule while pinned */
+  /* about: smaller type - intro 18, links 16, degree/city 14 */
+  /* home: no welcome text on a phone - the projects start right under the header */
+  div[data-hero] { display: none !important; }
+  div[data-about-mobile] { padding-top: 16px !important; }
+  div[data-about-mobile] > div:nth-child(1) { font-size: 18px !important; line-height: 1.25 !important; padding: 0 !important; margin-bottom: -8px; }
+  div[data-about-mobile] > div:nth-child(4) { font-size: 16px !important; gap: 10px !important; }
+  div[data-about-mobile] > div:nth-child(4) svg { width: 16px !important; }
   /* about: the degree + city lines sit under the links, a touch smaller,
      as one tight two-line block */
   div[data-about-mobile] > div:nth-child(3) {
     order: 1;
-    font-size: clamp(16px, min(5.4vw, 2.5vh), 21px) !important;
+    font-size: 14px !important;
     line-height: 1.35 !important;
   }
   /* the arrow links float midway between the polaroid and the footer line */
   div[data-about-mobile] > div:nth-child(4) { margin-top: auto; margin-bottom: auto; }
-  div[data-about-mobile] > div:nth-child(3) > div { margin-top: 0 !important; display: inline; }
+  div[data-about-mobile] > div:nth-child(3) > div { margin-top: 0 !important; display: block; }
 
-  /* the portrait is printed as a polaroid: square crop, thin white sides,
-     a deep bottom lip, soft instant-film colour and a faint drop */
-  div[data-about-mobile] > img[src*="about-portrait"] {
-    width: 57.6% !important;
-    align-self: center;
-    transform: rotate(1.2deg);
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    object-fit: cover !important;
-    object-position: 50% 30%;
-    box-sizing: content-box;
-    padding: 4.5% 4.5% 17%;
-    background: #FDFDFB;
-    border-radius: 2px !important;
-    box-shadow: 0 1px 2px rgba(13,37,101,.10), 0 8px 22px rgba(13,37,101,.10);
-    filter: saturate(.82) contrast(.94) brightness(1.04) sepia(.06);
-  }
   div[data-about-header] { border-bottom: 2px solid #0D2565; }
   div[data-about-header] + div[style*="height: 2px"] { display: none !important; }
 

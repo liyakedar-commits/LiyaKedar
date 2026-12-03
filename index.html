@@ -50,7 +50,7 @@ a { color: inherit; text-decoration: none; }
 <script src="/drift.js"></script>
 </helmet>
 <div data-screen-label="Home" style="background:#F8F8F6;min-height:{{ rootMinHeight }};height:{{ rootHeight }};overflow:{{ rootOverflow }};display:flex;flex-direction:column;font-family:'Authentic Sans 90',sans-serif;color:#0D2565">
-  <div style="flex:0 0 {{ headerHeight }};display:flex;justify-content:space-between;align-items:center;padding:0 {{ headerPad }}px;background:{{ headerBg }}">
+  <div data-home-header style="flex:0 0 {{ headerHeight }};display:flex;justify-content:space-between;align-items:center;padding:0 {{ headerPad }}px;background:{{ headerBg }}">
     <a href="/" style="font-family:'Sloop Script',cursive;font-size:clamp(18px,3.6vh,29px);color:#0D2565;display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">Liya Kedar</a>
     <a href="/about/" style-hover="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-active="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-focus="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style="font-family:{{ navFont }};font-size:{{ navSize }};letter-spacing:.5px;color:#0D2565;display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1);text-transform:{{ capsTransform }}">{{ navLabel }}</a>
   </div>
@@ -251,7 +251,8 @@ class Component extends DCLogic {
     clearInterval(this._slideTimer);
     // phones show one project at a time; the deck advances on its own
     this._slideTimer = setInterval(() => {
-      if (window.innerWidth <= 700 && !document.hidden) {
+      // phones now scroll through every project, so the deck no longer advances
+      if (false) {
         this.setState((s) => ({ slide: (s.slide + 1) % this.SLIDES }));
       }
     }, 4200);
@@ -265,7 +266,7 @@ class Component extends DCLogic {
     // the phone deck has no page scroll, so wheel and swipe move between projects
     this._lastStep = 0;
     this.onWheel = (e) => {
-      if (window.innerWidth > 700 || Math.abs(e.deltaY) < 4) return;
+      return; // phones scroll the page normally now
       const now = Date.now();
       if (now - this._lastStep < 420) return;
       this._lastStep = now;
@@ -273,7 +274,7 @@ class Component extends DCLogic {
     };
     this.onTouchStart = (e) => { this._touchY = e.touches[0].clientY; };
     this.onTouchEnd = (e) => {
-      if (window.innerWidth > 700 || this._touchY == null) return;
+      return; // phones scroll the page normally now
       const dy = this._touchY - e.changedTouches[0].clientY;
       this._touchY = null;
       if (Math.abs(dy) > 40) this.step(dy > 0 ? 1 : -1);
@@ -350,15 +351,15 @@ class Component extends DCLogic {
     const gridRows = isDesktop ? 'minmax(0,1fr)' : 'auto';
     // phones show one card at a time, so the whole home page is sized to one screen
     const isPhone = w <= 700;
-    const gridFlex = isDesktop || isPhone ? '1' : '0 0 auto';
-    const cardHeight = isDesktop || isPhone ? '100%' : 'auto';
+    const gridFlex = isDesktop ? '1' : '0 0 auto';
+    const cardHeight = isDesktop ? '100%' : 'auto';
     const imgHeight = isDesktop ? 'auto' : 'auto';
     // non-desktop: aspect-ratio sets the basis but the art still grows to fill the grid row,
     // so neighbouring columns can't end on different lines (border widths shift content width by 2px)
-    const imgFlex = isDesktop || isPhone ? '1' : '1 0 auto';
+    const imgFlex = isDesktop ? '1' : isPhone ? '0 0 auto' : '1 0 auto';
     const headerHeight = isDesktop ? 'min(80px,7.5vh)' : '56px';
-    const rootHeight = isDesktop ? '100vh' : isPhone ? '100dvh' : 'auto';
-    const rootOverflow = isDesktop || isPhone ? 'hidden' : 'visible';
+    const rootHeight = isDesktop ? '100vh' : 'auto';
+    const rootOverflow = isDesktop ? 'hidden' : 'visible';
     const cardBorderRight = isDesktop || isTablet ? '2px solid #0D2565' : 'none';
     const cardBorderBottom = isDesktop ? 'none' : '2px solid #0D2565';
     const hibiBorderBottom = is3 ? 'none' : cardBorderBottom;
@@ -369,7 +370,7 @@ class Component extends DCLogic {
     const squareAt = 860;
     const tallAt = 1100;
     const squareProgress = Math.min(1, Math.max(0, (tallAt - w) / (tallAt - squareAt)));
-    const imgAspect = isDesktop || isPhone ? 'auto' : (tallRatio + (1 - tallRatio) * squareProgress).toFixed(3);
+    const imgAspect = isDesktop ? 'auto' : isPhone ? '0.86' : (tallRatio + (1 - tallRatio) * squareProgress).toFixed(3);
     const rootMinHeight = isDesktop ? '100vh' : isPhone ? '0' : 'auto';
     const rowEndBorderRight = isDesktop || is3 ? '2px solid #0D2565' : 'none';
     const happenedBorderRight = is3 ? 'none' : (isDesktop || isTablet ? '2px solid #0D2565' : 'none');

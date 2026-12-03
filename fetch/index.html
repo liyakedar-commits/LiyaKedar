@@ -45,6 +45,22 @@ a { color: inherit; text-decoration: none; }
 
 /* fetch: phone layout */
 @media (max-width: 700px) {
+  /* phone project layout: nav arrows on top, then name, first image, description */
+  .fx-strip, div[data-nav-page], .fx-foot-space { display: none !important; }
+  /* rules stop short of the screen edges, as in the reference */
+  div[style*="position: sticky"][style*="top: 0px"] { border-bottom: none !important; background: linear-gradient(#0D2565,#0D2565) center bottom / calc(100% - 32px) 2px no-repeat, #F8F8F6 !important; }
+  div[data-fm-nav] { display: flex !important; margin-top: 0; height: 56px; box-sizing: border-box; padding: 0 16px; align-items: center; justify-content: space-between; background: linear-gradient(#0D2565,#0D2565) center top / calc(100% - 32px) 2px no-repeat, #F8F8F6; }
+  div[data-fm-nav] a { display: flex; align-items: center; padding: 10px 0; }
+  div[data-fm-title] { display: block !important; padding: 22px 16px 12px; text-align: left; }
+  div[data-fm-title] > div:first-child { font-size: 20px; line-height: 1.1; white-space: nowrap; }
+  div[data-fm-title] > div:nth-child(2) { font-size: 15px; margin-top: 4px; }
+  div[data-fm-tags] { font-family: 'Merriweather', serif; font-style: italic; font-size: 13px; line-height: 1.4; margin-top: 10px; }
+  div[data-fm-desc] { display: block !important; font-family: 'Authentic Sans 90', sans-serif; font-size: 16px; line-height: 1.35; margin-top: -32px; }
+  .fx-main.fx-main { padding-top: 0 !important; }
+  .fx-bleed.fx-first { margin: 0 !important; }
+  .fx-first > .fx-back { display: none !important; }
+  div[data-fm-back] { display: flex !important; margin-top: -8px; }
+  div[data-fm-back] > img { width: 100% !important; }
   .fx-strip { flex-direction: column !important; padding: 16px !important; }
   .fx-head { min-width: 0 !important; padding-right: 0 !important; }
   .fx-desc { width: auto !important; margin-top: 12px; }
@@ -55,9 +71,9 @@ a { color: inherit; text-decoration: none; }
   .fx-first { margin-top: -16px !important; }
   .fx-single { width: 100% !important; margin-top: 0 !important; }
   .fx-gallery > div[style*="background"] { margin: 0 -16px !important; }
-  .fx-pair { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  .fx-pair { grid-template-columns: minmax(0,1fr) !important; gap: 32px !important; }
   .fx-back > img { width: 50% !important; }
-  .fx-close { height: auto !important; grid-template-columns: minmax(0,1fr) !important; margin: 32px -16px 0 !important; }
+  .fx-close { height: auto !important; grid-template-columns: minmax(0,1fr) !important; gap: 32px !important; overflow: visible !important; margin: 32px 0 0 !important; }
   .fx-close > img { height: auto !important; aspect-ratio: 1 !important; }
 }
 </style>
@@ -71,6 +87,8 @@ a { color: inherit; text-decoration: none; }
     <a href="Home.dc.html" style="font-family:'Sloop Script',cursive;font-size:clamp(18px,3.6vh,29px);display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">Liya Kedar</a>
     <a href="About.dc.html" style-hover="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-active="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-focus="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style="font-family:'Authentic Sans 90',sans-serif;font-size:clamp(13px,2.5vh,20px);letter-spacing:.5px;text-transform:uppercase;display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">About</a>
   </div>
+  <!-- phone only: project name -->
+  <div data-fm-title style="display:none"><div style="font-family:'Authentic Sans 130',sans-serif;text-transform:uppercase">Fetch / Guilty Pleasures</div><div style="font-family:'Authentic Sans 90',sans-serif">Magazine</div><div data-fm-tags>Editorial / Typography / Graphic Design</div></div>
   <!-- project info strip: icon · title/subtitle · description -->
   <div ref="{{ infoStrip }}" class="fx-strip" style="position:sticky;top:calc(min(80px,7.5vh) - 1px);z-index:15;background:#F8F8F6;box-shadow:0 -3px 0 0 #F8F8F6;display:flex;align-items:flex-start;padding:clamp(18px,1.5vw,30px) 24px clamp(20px,1.7vw,34px);border-bottom:2px solid #0D2565">
     <div class="fx-head" style="flex:none;min-width:calc(23.5vw - 24px);box-sizing:border-box;padding-right:clamp(32px,3.4vw,72px);display:flex;align-items:flex-start;gap:clamp(14px,1.15vw,24px)">
@@ -90,6 +108,10 @@ a { color: inherit; text-decoration: none; }
     <!-- spreads: alternating one large spread / two side by side -->
     <div class="fx-gallery" style="display:flex;flex-direction:column;gap:clamp(48px,5vw,96px);margin-top:0">
       <div class="fx-bleed fx-first" style="margin:-24px -24px 0"><div style="position:relative;aspect-ratio:1.45;overflow:hidden"><img src="/assets/fetch-mockup-kids.webp" alt="Fetch spread, printed mockup – Martin Parr’s Real Food" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div class="fx-back" style="display:flex;justify-content:flex-end"><img src="/assets/fetch-back-cover.webp" alt="Fetch issue no.01, back cover on concrete" style="width:30%;aspect-ratio:2000 / 1501;object-fit:cover;display:block"></div></div>
+      <!-- phone only: description after the first image -->
+      <div data-fm-desc style="display:none"><p style="margin:0">Fetch is a 2000s-inspired magazine exploring the quirks of pop culture. The “Guilty Pleasures” issue takes a playful yet critical look at the things we secretly love, exploring the tension between pleasure and shame.</p></div>
+      <!-- phone only: the back cover comes after the description -->
+      <div data-fm-back style="display:none;justify-content:flex-end"><img src="/assets/fetch-back-cover.webp" alt="Fetch issue no.01, back cover on concrete" style="width:30%;aspect-ratio:2000 / 1501;object-fit:cover;display:block"></div>
       <div class="fx-single" style="width:min(calc(100vw - 48px), calc((100vh - 150px) * 1.45));margin:0 auto"><div style="position:relative;aspect-ratio:1.45;overflow:hidden"><img src="/assets/fetch-n2.webp" alt="Fetch spread" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div></div>
       <div class="fx-single" style="width:min(calc(100vw - 48px), calc((100vh - 150px) * 1.45));margin:0 auto"><div style="position:relative;aspect-ratio:1.45;overflow:hidden"><img src="/assets/fetch-n3.webp" alt="Fetch spread" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div></div>
       <!-- grey mockup background widened to the full row width -->
@@ -114,7 +136,9 @@ a { color: inherit; text-decoration: none; }
     </div>
   </div>
   <!-- room for the fixed footer -->
-  <div aria-hidden="true" style="flex:none;height:60px"></div>
+  <!-- phone only: project navigation at the end of the page (previous, next) -->
+  <div data-fm-nav style="display:none"><span style="display:flex;flex:1;justify-content:space-between"><a href="/eden-cinema/" aria-label="Previous project: Eden Cinema"><svg viewBox="0 0 38 34" style="width:24px;height:auto;display:block;transform:scaleX(-1)"><path d="M0 16.5505H35M19.6289 1.38379L35 16.5505L19.6289 31.7171" fill="none" stroke="#0D2565" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></a><a href="/hopp/" aria-label="Next project: Hopp by Wix"><svg viewBox="0 0 38 34" style="width:24px;height:auto;display:block"><path d="M0 16.5505H35M19.6289 1.38379L35 16.5505L19.6289 31.7171" fill="none" stroke="#0D2565" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></a></span></div>
+  <div class="fx-foot-space" aria-hidden="true" style="flex:none;height:60px"></div>
   <div ref="{{ pageFooter }}" data-nav-page="fetch" style="position:fixed;left:0;right:0;bottom:0;z-index:20;box-shadow:0 8px 0 0 #F8F8F6;display:flex;flex:none;height:60px;box-sizing:border-box;background:#F8F8F6;border-top:2px solid #0D2565">
     <a href="Project-Fetch.dc.html" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid #0D2565;background:#F1B8FF;font-family:'Authentic Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)">FETCH / GUILTY PLEASURES</a>
     <a href="Project-Kisses.dc.html" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid #0D2565;font-family:'Authentic Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)">HOPP BY WIX</a>
