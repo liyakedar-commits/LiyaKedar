@@ -360,7 +360,11 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   /* home: no welcome text on a phone - the projects start right under the header */
   div[data-hero] { display: none !important; }
   /* home cards: subtitle and tags get room for their descenders */
-  div[data-grid] > a > div:last-child > div:not(:first-child) { line-height: 1.4 !important; padding-bottom: 1px; }
+  /* home cards: the same title block as the project pages - name 20, type 15, tags 13 */
+  div[data-grid] > a > div:last-child { padding: 16px 16px 18px !important; }
+  div[data-grid] > a > div:last-child > div:nth-child(1) { font-size: 20px !important; line-height: 1.1 !important; }
+  div[data-grid] > a > div:last-child > div:nth-child(2) { font-size: 15px !important; line-height: 1.3 !important; margin-top: 4px !important; padding: 0 0 1px !important; }
+  div[data-grid] > a > div:last-child > div:nth-child(3) { font-size: 13px !important; line-height: 1.4 !important; margin-top: 8px !important; padding: 0 0 1px !important; }
   /* home: the header already draws its 2px rule - drop the extra 2px bar under it */
   div[data-home-header] + div[style*="height: 2px"], div[data-hero] + div[style*="height: 2px"] { display: none !important; }
   div[data-about-mobile] { padding-top: 16px !important; }
