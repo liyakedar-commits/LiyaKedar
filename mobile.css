@@ -382,6 +382,15 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-about-header] { border-bottom: 2px solid #0D2565; }
   div[data-about-header] + div[style*="height: 2px"] { display: none !important; }
 
+  /* hibi icons on a phone: back to the still 3-column grid (no loop) */
+  div[style*="repeat(5"] > div[data-hibi-icons] { margin: 42px 0 42px !important; width: auto !important; overflow: visible !important; }
+  div[data-hibi-icons] > div {
+    animation: none !important; width: auto !important; display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; row-gap: 40px; padding: 0 12px; box-sizing: border-box;
+  }
+  div[data-hibi-icons] > div > div { width: auto !important; height: auto !important; margin: 0 !important; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+  div[data-hibi-icons] > div > div:nth-child(n+13) { display: none !important; }
+  div[data-hibi-icons] > div > div > img { width: 80% !important; height: 80% !important; max-width: none !important; object-fit: contain !important; }
   /* hibi icons: every icon in the same square cell and the same 80% box, so
      they read as one even set; a wider gutter keeps them off the edges */
   div[style*="repeat(4"] {
