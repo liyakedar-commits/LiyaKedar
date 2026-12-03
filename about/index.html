@@ -15,8 +15,8 @@ html,body{margin:0;background:#F8F8F6}
 #boot-shell{position:fixed;inset:0;z-index:5;background:#F8F8F6;color:#0D2565}
 #boot-shell a{color:inherit;text-decoration:none}
 #boot-shell .bs-h{position:absolute;top:0;left:0;right:0;height:min(80px,7.5vh);box-sizing:border-box;padding:0 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0D2565}
-#boot-shell .bs-logo{font-family:'Boot Script',cursive;font-size:29px}
-#boot-shell .bs-nav{font-family:'Boot Sans 90',sans-serif;font-size:20px;letter-spacing:.5px;text-transform:uppercase}
+#boot-shell .bs-logo{font-family:'Boot Script',cursive;font-size:clamp(18px,3.6vh,29px)}
+#boot-shell .bs-nav{font-family:'Boot Sans 90',sans-serif;font-size:clamp(13px,2.5vh,20px);letter-spacing:.5px;text-transform:uppercase}
 #boot-shell .bs-f{position:absolute;left:0;right:0;bottom:0;height:60px;box-sizing:border-box;display:flex;border-top:2px solid #0D2565}
 #boot-shell .bs-f.bs-about{height:64px}
 #boot-shell .bs-f a{flex:1;min-width:0;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden;border-right:2px solid #0D2565;font-family:'Boot Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)}
@@ -51,10 +51,10 @@ a { color: inherit; text-decoration: none; }
 <div data-screen-label="About" style="min-height:100vh;display:flex;flex-direction:column;background:#F8F8F6;font-family:'Authentic Sans 90',sans-serif;color:#0D2565">
   <div data-about-header="1" style="flex:0 0 min(80px,7.5vh);display:flex;justify-content:space-between;align-items:center;padding:0 {{ sidePad }}px;background:{{ headerBg }}">
     <a href="/" style="font-family:'Sloop Script',cursive;font-size:{{ logoSize }};display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">Liya Kedar</a>
-    <a href="/" style-hover="font-family:'Sloop Script', cursive;font-size:29px;letter-spacing:0;text-transform:none" style-active="font-family:'Sloop Script', cursive;font-size:29px;letter-spacing:0;text-transform:none" style-focus="font-family:'Sloop Script', cursive;font-size:29px;letter-spacing:0;text-transform:none" style="font-family:{{ navFont }};font-size:{{ navSize }};letter-spacing:.5px;text-transform:{{ capsTransform }};display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">{{ navLabel }}</a>
+    <a href="/" style-hover="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-active="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-focus="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style="font-family:{{ navFont }};font-size:{{ navSize }};letter-spacing:.5px;text-transform:{{ capsTransform }};display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">{{ navLabel }}</a>
   </div>
   <div style="height:2px;background:#0D2565"></div>
-  <div data-about-hero="1" style="flex:0 0 auto;box-sizing:border-box;display:flex;align-items:center;padding:14px {{ sidePad }}px;height:{{ heroHeight }};overflow:hidden;background:{{ heroBg }}">
+  <div data-about-hero="1" style="flex:0 0 auto;box-sizing:border-box;display:flex;align-items:center;padding:{{ heroPadY }}px {{ sidePad }}px;height:{{ heroHeight }};overflow:hidden;background:{{ heroBg }}">
     <h1 style="font-family:{{ heroFont }};font-weight:400;font-size:{{ heroSize }};line-height:{{ heroLineHeight }};letter-spacing:.2px;margin:0;transform:{{ heroShift }};display:flex;flex-direction:column;text-transform:{{ capsTransform }}">
       <span style="display:block;white-space:{{ heroNoWrap }}">I am a visual designer and image-maker. I value the power of observation.</span>
       <span style="display:block;white-space:{{ heroNoWrap }}">Playing with <span onMouseEnter="{{ onHoverTypo }}" onMouseLeave="{{ onLeave }}" onClick="{{ onTapTypo }}" data-hover-trigger="1" style="font-family:{{ triggerFont }};text-decoration:underline;text-decoration-thickness:{{ underlineThickness }};text-underline-offset:.12em;cursor:pointer">typography</span>, <span onMouseEnter="{{ onHoverColor }}" onMouseLeave="{{ onLeave }}" onClick="{{ onTapColor }}" data-hover-trigger="1" style="font-family:{{ triggerFont }};text-decoration:underline;text-decoration-thickness:{{ underlineThickness }};text-underline-offset:.12em;cursor:pointer">color</span>, and all kinds of <span onMouseEnter="{{ onHoverTexture }}" onMouseLeave="{{ onLeave }}" onClick="{{ onTapTexture }}" data-hover-trigger="1" style="font-family:{{ triggerFont }};text-decoration:underline;text-decoration-thickness:{{ underlineThickness }};text-underline-offset:.12em;cursor:pointer">textures</span> is my thing.</span>
@@ -114,12 +114,12 @@ a { color: inherit; text-decoration: none; }
       <a href="https://www.linkedin.com/in/liya-kedar-b12814367/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><svg viewBox="0 0 38 34" style="width:22px;height:auto;flex-shrink:0;display:block"><path d="M0 16.5505H35M19.6289 1.38379L35 16.5505L19.6289 31.7171" stroke="#0D2565" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"></path></svg>Linkedin_</a>
     </div>
   </div>
-  <div data-about-foot="1" style="flex:0 0 64px;display:flex;border-top:2px solid #0D2565">
-    <a href="/fetch/" style-hover="background:#F1B8FF" style="flex:1;display:flex;align-items:center;padding:0 24px;overflow:hidden;background:{{ foot0Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Fetch / Guilty Pleasures</a>
-    <a href="/hopp/" style-hover="background:#F1B8FF" style="flex:1;display:flex;align-items:center;padding:0 24px;overflow:hidden;background:{{ foot1Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Hopp by Wix</a>
-    <a href="/heres-how-it-happened/" style-hover="background:#F1B8FF" style="flex:1;display:flex;align-items:center;padding:0 24px;overflow:hidden;background:{{ foot2Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Here's How It Happened</a>
-    <a href="/hibi/" style-hover="background:#F1B8FF" style="flex:1;display:flex;align-items:center;padding:0 24px;overflow:hidden;background:{{ foot3Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Hibi</a>
-    <a href="/eden-cinema/" style-hover="background:#F1B8FF" style="flex:1;display:flex;align-items:center;padding:0 24px;overflow:hidden;background:{{ foot4Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};font-size:{{ footSize }}">Eden Cinema</a>
+  <div data-about-foot="1" style="flex:0 0 60px;box-sizing:border-box;display:flex;border-top:2px solid #0D2565">
+    <a href="/fetch/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;overflow:hidden;text-overflow:ellipsis;background:{{ foot0Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Fetch / Guilty Pleasures</a>
+    <a href="/hopp/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;overflow:hidden;text-overflow:ellipsis;background:{{ foot1Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Hopp by Wix</a>
+    <a href="/heres-how-it-happened/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;overflow:hidden;text-overflow:ellipsis;background:{{ foot2Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Here's How It Happened</a>
+    <a href="/hibi/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;overflow:hidden;text-overflow:ellipsis;background:{{ foot3Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};border-right:2px solid #0D2565;font-size:{{ footSize }}">Hibi</a>
+    <a href="/eden-cinema/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;overflow:hidden;text-overflow:ellipsis;background:{{ foot4Bg }};font-family:{{ headFont }};white-space:nowrap;text-transform:{{ capsTransform }};font-size:{{ footSize }}">Eden Cinema</a>
   </div>
 </div>
 
@@ -194,14 +194,15 @@ class Component extends DCLogic {
       },
       videoRef: this.videoRef,
       sidePad: w < 700 ? 16 : 24,
-      heroHeight: w >= 1100 ? 'clamp(150px,8vw,166px)' : '132px',
+      heroHeight: w >= 1100 ? 'min(calc(6.1vw + 22px), 142px)' : 'auto',
+      heroPadY: w >= 1100 ? 12 : 18,
       heroNoWrap: w < 1100 ? 'normal' : 'nowrap',
       heroFont: t ? scriptFont : sans90,
       triggerFont: t ? scriptFont : sans90,
       headFont: t ? scriptFont : sans130,
       bodyFont: t ? scriptFont : sans90,
       navFont: t ? scriptFont : sans90,
-      heroSize: t ? 'clamp(25px,3.88vw,78px)' : 'clamp(17px,2.62vw,54px)',
+      heroSize: t ? 'clamp(22px,3.55vw,71px)' : 'clamp(16px,2.4vw,48px)',
       heroLineHeight: t ? '0.8em' : '1.2em',
       heroShift: t ? 'translateY(-0.11em)' : 'none',
       underlineThickness: t ? '.03em' : '.05em',
@@ -209,8 +210,8 @@ class Component extends DCLogic {
       navLabel: 'Projects',
       locationLabel: t ? 'in Tel Aviv' : 'In Tel Aviv',
       schoolLabel: t ? 'Holon Institute of Technology' : 'H.I.T',
-      navSize: t ? '26px' : '20px',
-      logoSize: t ? '29px' : '29px',
+      navSize: t ? 'clamp(17px,3.25vh,26px)' : 'clamp(13px,2.5vh,20px)',
+      logoSize: t ? 'clamp(18px,3.6vh,29px)' : 'clamp(18px,3.6vh,29px)',
       cardSize: t ? 'clamp(17px,1.95vw,30px)' : 'clamp(13px,1.5vw,23px)',
       cardSubSize: t ? 'clamp(15px,1.72vw,26px)' : 'clamp(12px,1.32vw,20px)',
       footSize: t ? '21px' : 'clamp(14px,1.3vw,22px)',

@@ -15,8 +15,8 @@ html,body{margin:0;background:#F8F8F6}
 #boot-shell{position:fixed;inset:0;z-index:5;background:#F8F8F6;color:#0D2565}
 #boot-shell a{color:inherit;text-decoration:none}
 #boot-shell .bs-h{position:absolute;top:0;left:0;right:0;height:min(80px,7.5vh);box-sizing:border-box;padding:0 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0D2565}
-#boot-shell .bs-logo{font-family:'Boot Script',cursive;font-size:29px}
-#boot-shell .bs-nav{font-family:'Boot Sans 90',sans-serif;font-size:20px;letter-spacing:.5px;text-transform:uppercase}
+#boot-shell .bs-logo{font-family:'Boot Script',cursive;font-size:clamp(18px,3.6vh,29px)}
+#boot-shell .bs-nav{font-family:'Boot Sans 90',sans-serif;font-size:clamp(13px,2.5vh,20px);letter-spacing:.5px;text-transform:uppercase}
 #boot-shell .bs-f{position:absolute;left:0;right:0;bottom:0;height:60px;box-sizing:border-box;display:flex;border-top:2px solid #0D2565}
 #boot-shell .bs-f.bs-about{height:64px}
 #boot-shell .bs-f a{flex:1;min-width:0;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden;border-right:2px solid #0D2565;font-family:'Boot Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)}
@@ -96,6 +96,18 @@ a { color: inherit; text-decoration: none; }
   88%  { opacity: 0; transform: scale(.94); }
   100% { opacity: 0; transform: scale(.88); }
 }
+
+@keyframes hoppBlocks { from { transform:translate3d(0,0,0) } to { transform:translate3d(-50%,0,0) } }
+/* project info strip: phone layout */
+@media (max-width: 700px) {
+  .fx-strip { flex-direction: column !important; padding: 16px !important; }
+  .fx-head { min-width: 0 !important; padding-right: 0 !important; }
+  .fx-desc { width: auto !important; margin-top: 12px; }
+  .hopp-textcol { display: none !important; }
+  .hp-narrow { width: 100% !important; }
+  div.hp-narrow > div[data-hopp-blocks] { --bh: 92vw !important; height: 92vw !important; width: 100vw !important; max-width: none !important; align-self: center !important; }
+  .fx-tags { margin: 12px 0 0 !important; padding-left: 0 !important; text-align: left !important; white-space: normal !important; }
+}
 </style>
 <link rel="stylesheet" href="/mobile.css" />
 <script src="/mobile-nav.js"></script>
@@ -103,19 +115,33 @@ a { color: inherit; text-decoration: none; }
 <script src="/drift.js"></script>
 </helmet>
 <div data-screen-label="Project – Hopp by Wix" style="min-height:100vh;display:flex;flex-direction:column;background:#F8F8F6;font-family:'Authentic Sans 90',sans-serif;color:#0D2565">
-  <div ref="{{ headRef }}" style="position:sticky;top:0;z-index:20;background:#F8F8F6;border-bottom:2px solid #0D2565;display:flex;justify-content:space-between;align-items:center;height:min(80px,7.5vh);box-sizing:border-box;padding:0 24px;cursor:pointer" onClick="{{ scrollTop }}">
-    <a href="/" style="font-family:'Sloop Script',cursive;font-size:29px;display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">Liya Kedar</a>
-    <a href="/about/" style-hover="font-family:'Sloop Script', cursive;font-size:29px;letter-spacing:0;text-transform:none" style-active="font-family:'Sloop Script', cursive;font-size:29px;letter-spacing:0;text-transform:none" style-focus="font-family:'Sloop Script', cursive;font-size:29px;letter-spacing:0;text-transform:none" style="font-family:'Authentic Sans 90',sans-serif;font-size:20px;letter-spacing:.5px;text-transform:uppercase;display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">About</a>
+  <div ref="{{ headRef }}" style="position:sticky;top:0;z-index:20;background:#F8F8F6;box-shadow:0 -6px 0 0 #F8F8F6;border-bottom:2px solid #0D2565;display:flex;justify-content:space-between;align-items:center;height:min(80px,7.5vh);box-sizing:border-box;padding:0 24px;cursor:pointer" onClick="{{ scrollTop }}">
+    <a href="/" style="font-family:'Sloop Script',cursive;font-size:clamp(18px,3.6vh,29px);display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">Liya Kedar</a>
+    <a href="/about/" style-hover="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-active="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style-focus="font-family:'Sloop Script', cursive;font-size:clamp(18px,3.6vh,29px);letter-spacing:0;text-transform:none" style="font-family:'Authentic Sans 90',sans-serif;font-size:clamp(13px,2.5vh,20px);letter-spacing:.5px;text-transform:uppercase;display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)">About</a>
+  </div>
+  <!-- project info strip: icon · title/subtitle · description · tags -->
+  <div ref="{{ infoStrip }}" class="fx-strip" style="position:sticky;top:calc(min(80px,7.5vh) - 1px);z-index:15;background:#F8F8F6;box-shadow:0 -3px 0 0 #F8F8F6;display:flex;align-items:flex-start;padding:clamp(18px,1.5vw,30px) 24px clamp(20px,1.7vw,34px);border-bottom:2px solid #0D2565">
+    <div class="fx-head" style="flex:none;min-width:calc(23.5vw - 24px);box-sizing:border-box;padding-right:clamp(32px,3.4vw,72px);display:flex;align-items:flex-start;gap:clamp(14px,1.15vw,24px)">
+      <img src="/assets/hopp-icon-2px.svg?v=4" alt="" style="flex:none;height:clamp(34px,calc(20px + 1.445vw),52px);width:auto;max-width:clamp(60px,6vw,120px);object-fit:contain;object-position:left top;display:block;margin-top:calc(0.3px - 0.06vw)">
+      <div style="min-width:0">
+        <div style="font-family:'Authentic Sans 130',sans-serif;font-size:clamp(15px,1.44vw,30px);line-height:1.1;text-transform:uppercase;white-space:nowrap">Hopp by Wix</div>
+        <div style="font-family:'Authentic Sans 90',sans-serif;font-size:clamp(13px,1.15vw,24px);line-height:1.2;margin-top:clamp(-2px,calc(16.2px - 0.88vw),4px)">Mobile-First Site Builder</div>
+      </div>
+    </div>
+    <div class="fx-desc" style="width:26vw;font-family:'Authentic Sans 90',sans-serif;font-size:clamp(13px,1.15vw,24px);line-height:1.3;margin-bottom:-.8em">
+      <p style="margin:0 0 .8em">Hopp is Wix’s link-in-bio tool, designed to help creators and small businesses build personalized, well-designed pages quickly and easily.</p>
+    </div>
+    <div class="fx-tags" style="margin-left:auto;padding-left:24px;text-align:right;white-space:nowrap;font-family:'Authentic Sans 90',sans-serif;font-size:clamp(13px,1.15vw,24px);line-height:1.3">Product Design / Visual Design / Illustration</div>
   </div>
   <div style="flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:28px 0 64px">
-    <div ref="{{ textBlock }}" class="hopp-textcol" style="grid-column:1 / span 2;grid-row:1;align-self:start;padding:0 32px 0 24px;min-width:0;display:flex;flex-direction:column">
+    <div ref="{{ textBlock }}" class="hopp-textcol" style="grid-column:1 / span 2;grid-row:1;align-self:start;padding:0 32px 0 24px;min-width:0;display:flex;flex-direction:column;position:absolute;left:-9999px;width:30vw;visibility:hidden" aria-hidden="true">
       <div ref="{{ introRef }}" style="flex:none;height:{{ introZone }}">
       <div style="height:calc(100% - 300px);min-height:0">
       <div ref="{{ introInner }}" style="position:sticky;top:var(--hopp-texttop, calc(min(80px,7.5vh) + 30px))">
-        <div style="font-family:'Authentic Sans 130',sans-serif;font-size:26px;text-transform:uppercase;line-height:1.15">Hopp by Wix</div>
-        <div style="font-family:'Authentic Sans 90',sans-serif;font-size:17px;margin-top:4px">Product Design</div>
+
+        <div style="font-family:'Authentic Sans 130',sans-serif;font-size:26px;text-transform:uppercase;line-height:1.15">My Role</div>
+        <div style="font-family:'Authentic Sans 90',sans-serif;font-size:17px;margin-top:4px">Product Designer</div>
         <div style="margin-top:20px;font-family:'Authentic Sans 90',sans-serif;font-size:16px;line-height:1.5;text-wrap:pretty">
-          Hopp is Wix’s link-in-bio tool, designed to help creators and small businesses build personalized, well-designed pages quickly and easily.<br><br>
           Being a Product Designer on Hopp taught me to move between product thinking and visual design - improving the experience of building a page while also shaping what users could create with it. I worked on making the product clearer and easier to use, expanding its design possibilities without overwhelming users, and designing a wide range of templates for different creators, businesses, and needs. I also explored new ways to create visual content with AI tools.
         </div>
       </div>
@@ -178,7 +204,7 @@ a { color: inherit; text-decoration: none; }
       </div>
       </div>
     </div>
-    <div data-col="img" style="grid-column:3 / span 3;grid-row:1;padding:0 24px 0 0;min-width:0;display:flex;flex-direction:column;gap:20px">
+    <div data-col="img" style="grid-column:1 / -1;grid-row:1;padding:0 24px;min-width:0;display:flex;flex-direction:column;gap:20px">
       <div style="position:relative;display:flex;flex-direction:column;container-type:inline-size">
       <div ref="{{ phoneRowRef }}" style="position:relative;z-index:1;height:var(--hopp-frame, calc(100vh - 108px));padding:40px 0 0;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-start;clip-path:inset(0px -100vw);container-type:inline-size">
         <div ref="{{ carouselRef }}" style="position:relative;width:100%;height:min(625px, calc((100vh - 220px) * 0.8925), 76cqw)">
@@ -200,18 +226,14 @@ a { color: inherit; text-decoration: none; }
           </div>
         </div>
       </div>
-      <div onClick="{{ zoom9 }}" style="position:relative;z-index:2;margin:0;padding:0;width:100%;border-radius:12px;background:#F8F8F6;overflow:hidden;cursor:zoom-in">
+      <div onClick="{{ zoom9 }}" class="hp-narrow" style="width:calc((100vw - 48px) * 0.8);align-self:center;position:relative;z-index:2;margin:0;padding:0;border-radius:12px;background:#F8F8F6;overflow:hidden;cursor:zoom-in">
         <img src="/assets/hopp-style-modal.webp" data-zoom="1" alt="Style It Your Way customization modal" style="width:100%;height:auto;display:block">
       </div>
       </div>
-      <div ref="{{ addPanelBlock }}" style="display:flex;flex-direction:column;gap:20px;margin-top:280px">
-        <div data-blockrow="1" style="display:flex;gap:20px;align-items:flex-start;width:76%;align-self:center">
-          <img data-rev="0" src="/assets/hopp-add-blog-hq.webp" alt="Blog gallery block" ref="{{ rev0 }}" style="border-radius:12px;flex:1568 1 0;min-width:0;width:auto;height:auto;display:block;transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);opacity:{{ op0 }};transform:translateY({{ ty0 }})">
-          <img data-rev="1" src="/assets/hopp-add-ticket-hq.webp" alt="Ticketed event block" ref="{{ rev1 }}" style="border-radius:12px;flex:1568 1 0;min-width:0;width:auto;height:auto;display:block;transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);opacity:{{ op1 }};transform:translateY({{ ty1 }})">
-        </div>
-        <div data-blockrow="1" style="display:flex;gap:20px;align-items:flex-start;width:76%;align-self:center">
-          <img data-rev="2" src="/assets/hopp-add-youtube-hq.webp" alt="Youtube video block" ref="{{ rev2 }}" style="border-radius:12px;flex:2718 1 0;min-width:0;width:auto;height:auto;display:block;transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);opacity:{{ op2 }};transform:translateY({{ ty2 }})">
-          <img data-rev="3" src="/assets/hopp-add-music-hq.webp" alt="Apple Music block" ref="{{ rev3 }}" style="border-radius:12px;flex:1755 1 0;min-width:0;width:auto;height:auto;display:block;transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);opacity:{{ op3 }};transform:translateY({{ ty3 }})">
+      <div ref="{{ addPanelBlock }}" class="hp-narrow" style="width:calc((100vw - 48px) * 0.8);align-self:center;display:flex;flex-direction:column;gap:20px;margin-top:280px">
+        <!-- add-blocks illustrations: one endless sideways loop, edge to edge -->
+        <div data-hopp-blocks style="align-self:center;width:100vw;overflow:hidden;--bh:clamp(320px,46vw,calc(100vh - 170px));--bg:calc(var(--bh) * 0.045);--bs:calc(var(--bh) * 0.09);height:var(--bh)">
+          <div style="display:flex;align-items:flex-start;height:100%;width:max-content;animation:hoppBlocks 90s linear infinite"><div style="flex:none;display:flex;flex-direction:column;gap:var(--bg);padding-right:var(--bs);box-sizing:content-box;width:calc((var(--bh) - var(--bg)) * 1.7985 / 2 + var(--bg))"><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-block-tiktok-full.webp" alt="TikTok video block illustration" onClick="{{ zoom12 }}" style="flex:0.7673 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /><img src="/assets/hopp-block-appointment.webp" alt="Appointment block illustration" onClick="{{ zoom13 }}" style="flex:1.0312 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /></div><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-block-course.webp" alt="Course block illustration" onClick="{{ zoom14 }}" style="flex:1.0312 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /><img src="/assets/hopp-block-insta-full.webp" alt="Instagram Feed block illustration" onClick="{{ zoom11 }}" style="flex:0.7673 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /></div></div><div style="flex:none;display:flex;flex-direction:column;gap:var(--bg);padding-right:var(--bs);box-sizing:content-box;width:calc((var(--bh) - var(--bg)) / 0.94476 + var(--bg))"><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-add-blog-hq.webp" alt="Blog gallery block" style="flex:1.0859 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /><img src="/assets/hopp-add-ticket-hq.webp" alt="Ticketed event block" style="flex:1.0859 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /></div><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-add-youtube-hq.webp" alt="Youtube video block" style="flex:1.2546 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /><img src="/assets/hopp-add-music-hq.webp" alt="Apple Music block" style="flex:0.8102 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /></div></div><div style="flex:none;display:flex;flex-direction:column;gap:var(--bg);padding-right:var(--bs);box-sizing:content-box;width:calc((var(--bh) - var(--bg)) * 1.7985 / 2 + var(--bg))"><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-block-tiktok-full.webp" alt="TikTok video block illustration" onClick="{{ zoom12 }}" style="flex:0.7673 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /><img src="/assets/hopp-block-appointment.webp" alt="Appointment block illustration" onClick="{{ zoom13 }}" style="flex:1.0312 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /></div><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-block-course.webp" alt="Course block illustration" onClick="{{ zoom14 }}" style="flex:1.0312 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /><img src="/assets/hopp-block-insta-full.webp" alt="Instagram Feed block illustration" onClick="{{ zoom11 }}" style="flex:0.7673 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px;cursor:zoom-in" /></div></div><div style="flex:none;display:flex;flex-direction:column;gap:var(--bg);padding-right:var(--bs);box-sizing:content-box;width:calc((var(--bh) - var(--bg)) / 0.94476 + var(--bg))"><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-add-blog-hq.webp" alt="Blog gallery block" style="flex:1.0859 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /><img src="/assets/hopp-add-ticket-hq.webp" alt="Ticketed event block" style="flex:1.0859 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /></div><div style="display:flex;gap:var(--bg)"><img src="/assets/hopp-add-youtube-hq.webp" alt="Youtube video block" style="flex:1.2546 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /><img src="/assets/hopp-add-music-hq.webp" alt="Apple Music block" style="flex:0.8102 1 0;width:0;min-width:0;height:auto;display:block;border-radius:12px" /></div></div>
         </div>
         <img data-rev="4" ref="{{ rev4 }}" src="/assets/hopp-custom-modal.webp" onClick="{{ zoom10 }}" alt="Link preview modal - preview block types" style="margin-top:20px;width:88%;align-self:center;height:auto;display:block;background:#FFFFFF;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op4 }};transform:translateY({{ ty4 }})">
         <div data-rev="5" ref="{{ rev5 }}" onClick="{{ zoomYt }}" style="margin-top:20px;width:88%;align-self:center;box-sizing:border-box;padding:16px 10px 8px;background:#FFFFFF;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op5 }};transform:translateY({{ ty5 }})">
@@ -219,14 +241,6 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div data-rev="12" ref="{{ rev12 }}" onClick="{{ zoomBk }}" style="width:88%;align-self:center;box-sizing:border-box;padding:16px 10px 8px;background:#FFFFFF;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op12 }};transform:translateY({{ ty12 }})">
           <img src="/assets/hopp-bookings-panel.jpg" alt="Add Blocks panel - Services and Bookings blocks" style="width:100%;height:auto;display:block">
-        </div>
-        <div data-blockrow="1" style="display:flex;gap:20px;align-items:flex-start;width:76%;align-self:center;margin-top:64px;">
-          <img data-rev="6" ref="{{ rev6 }}" src="/assets/hopp-block-tiktok-full.webp" onClick="{{ zoom12 }}" alt="TikTok video block illustration" style="flex:767 1 0;min-width:0;width:auto;height:auto;display:block;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op6 }};transform:translateY({{ ty6 }})">
-          <img data-rev="7" ref="{{ rev7 }}" src="/assets/hopp-block-appointment.webp" onClick="{{ zoom13 }}" alt="Appointment block illustration" style="flex:1031 1 0;min-width:0;width:auto;height:auto;display:block;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op7 }};transform:translateY({{ ty7 }})">
-        </div>
-        <div data-blockrow="1" style="display:flex;gap:20px;align-items:flex-start;width:76%;align-self:center;">
-          <img data-rev="8" ref="{{ rev8 }}" src="/assets/hopp-block-course.webp" onClick="{{ zoom14 }}" alt="Course block illustration" style="flex:1031 1 0;min-width:0;width:auto;height:auto;display:block;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op8 }};transform:translateY({{ ty8 }})">
-          <img data-rev="9" ref="{{ rev9 }}" src="/assets/hopp-block-insta-full.webp" onClick="{{ zoom11 }}" alt="Instagram Feed block illustration" style="flex:767 1 0;min-width:0;width:auto;height:auto;display:block;border-radius:12px;cursor:zoom-in;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op9 }};transform:translateY({{ ty9 }})">
         </div>
       </div>
       <div ref="{{ visualBlock }}" data-vccollage="1" style="display:flex;flex-direction:column;gap:clamp(24px,3vw,52px);width:100%;margin-top:280px">
@@ -267,7 +281,7 @@ a { color: inherit; text-decoration: none; }
           </div>
         </div>
       </div>
-      <div ref="{{ lockPanelBlock }}" style="display:flex;flex-direction:column;gap:20px;margin-top:200px">
+      <div ref="{{ lockPanelBlock }}" class="hp-narrow" style="width:calc((100vw - 48px) * 0.8);align-self:center;display:flex;flex-direction:column;gap:20px;margin-top:200px">
         <div data-rev="11" ref="{{ rev11 }}" style="width:min(88%, calc((100vh - var(--hopp-head, 88px) - 206px) * 1.0189 + min(48px, 6vw)));align-self:center;display:flex;flex-direction:column;gap:28px;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1);opacity:{{ op11 }};transform:translateY({{ ty11 }})">
           <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:min(48px,6vw);align-items:start">
             <div style="width:100%;aspect-ratio:972 / 1908;border-radius:12px;overflow:hidden">
@@ -349,10 +363,12 @@ a { color: inherit; text-decoration: none; }
       </sc-if>
     </div>
   </sc-if>
-  <div ref="{{ lineIcon }}" style="position:fixed;left:12px;bottom:74px;z-index:6;padding:10px 12px;box-sizing:content-box;width:104px;height:21px;background:#F8F8F6;border-radius:6px;pointer-events:none;transition:opacity .25s ease">
+  <div ref="{{ lineIcon }}" style="position:fixed;left:12px;bottom:74px;z-index:6;padding:10px 12px;box-sizing:content-box;width:104px;height:21px;background:#F8F8F6;border-radius:6px;pointer-events:none;transition:opacity .25s ease;display:none">
     <img src="/assets/hopp-icon.svg" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
   </div>
-  <div data-nav-page="hopp" style="position:sticky;bottom:0;z-index:20;display:flex;flex:none;height:60px;box-sizing:border-box;background:#F8F8F6;border-top:2px solid #0D2565">
+  <!-- room for the fixed footer -->
+  <div aria-hidden="true" style="flex:none;height:60px"></div>
+  <div data-nav-page="hopp" style="position:fixed;left:0;right:0;bottom:0;z-index:20;box-shadow:0 8px 0 0 #F8F8F6;display:flex;flex:none;height:60px;box-sizing:border-box;background:#F8F8F6;border-top:2px solid #0D2565">
     <a href="/fetch/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid #0D2565;font-family:'Authentic Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)">FETCH / GUILTY PLEASURES</a>
     <a href="/hopp/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid #0D2565;background:#F1B8FF;font-family:'Authentic Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)">HOPP BY WIX</a>
     <a href="/heres-how-it-happened/" style-hover="background:#F1B8FF" style="flex:1;min-width:0;display:block;line-height:58px;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:2px solid #0D2565;font-family:'Authentic Sans 130',sans-serif;font-size:clamp(14px,1.3vw,22px)">HERE'S HOW IT HAPPENED</a>
@@ -453,6 +469,19 @@ class Component extends DCLogic {
     el.addEventListener('pointerleave', () => { this._carHover = false; this._carIdleUntil = 0; this._restartCar(); });
   }
   componentDidMount() {
+    // info strip: hides while scrolling down, comes back as soon as you scroll up
+    this._stripY = 0;
+    this._stripScroll = (e) => {
+      const el = this._stripEl; if (!el) return;
+      const t = e && e.target;
+      const y = (t && t !== document && t.scrollTop !== undefined) ? t.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
+      const dy = y - this._stripY; this._stripY = y;
+      if (Math.abs(dy) < 2) return;
+      const hide = dy > 0 && y > el.offsetHeight + 40;
+      el.style.opacity = hide ? '0' : '1';
+      el.style.pointerEvents = hide ? 'none' : '';
+    };
+    document.addEventListener('scroll', this._stripScroll, { capture: true, passive: true });
     this._startCar();
     this._bindCarInteraction();
     requestAnimationFrame(() => this._bindCarInteraction());
@@ -560,6 +589,7 @@ class Component extends DCLogic {
     }, { threshold: 0 });
   }
   componentWillUnmount() {
+    document.removeEventListener('scroll', this._stripScroll, { capture: true });
     clearInterval(this._carTimer);
     if (this._carEl && this._carHold) {
       ['pointerdown', 'pointerup', 'pointermove', 'wheel', 'touchstart', 'touchmove', 'keydown'].forEach(t =>
@@ -654,6 +684,7 @@ class Component extends DCLogic {
     }
     Object.assign(zooms, cards);
     return Object.assign(zooms, {
+      infoStrip: (el) => { this._stripEl = el; },
       showArrows: /hopp-panel-\d+\.webp$/.test(this.state.lightbox || ''),
       frameLabel: (this._panelIndexOf(this.state.lightbox) + 1) + ' / 8',
       prevFrame: (e) => { if (e) e.stopPropagation(); this._stepFrame(-1); },

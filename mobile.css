@@ -141,7 +141,7 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[style*="height: 2px"] { height: 2px !important; }
   div[style*="position: sticky"][style*="top: 0px"] { border-bottom-width: 2px !important; }
   div[data-grid] > a, div[data-grid] > div { display: none !important; }
-  div[data-grid][data-slide="0"] > a[href*="Kisses"],
+  div[data-grid][data-slide="0"] > a[href*="Project-Hopp"],
   div[data-grid][data-slide="0"] > a[href$="/hopp/"],
   div[data-grid][data-slide="1"] > a[href*="Eden"],
   div[data-grid][data-slide="1"] > a[href$="/eden-cinema/"],
@@ -311,11 +311,12 @@ div[data-nav-page] > a.mnav-foot { display: none; }
 
   div[data-blockrow] { width: 100% !important; }
   /* hopp add blocks: both illustration galleries run one card per row */
-  div:has(> img[src*="hopp-add-"]), div:has(> img[src*="hopp-block-"]) {
+  /* (the looping two-block marquee keeps its own layout) */
+  div:has(> img[src*="hopp-add-"]):not([data-hopp-blocks] *), div:has(> img[src*="hopp-block-"]):not([data-hopp-blocks] *) {
     flex-direction: column !important;
     gap: 20px !important;
   }
-  img[src*="hopp-add-"], img[src*="hopp-block-"] {
+  img[src*="hopp-add-"]:not([data-hopp-blocks] img), img[src*="hopp-block-"]:not([data-hopp-blocks] img) {
     flex: none !important;
     width: 100% !important;
   }

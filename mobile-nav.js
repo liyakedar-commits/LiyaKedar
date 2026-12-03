@@ -59,7 +59,7 @@
   function links() {
     var slug = slugMode();
     var items = [
-      ['Hopp by Wix', 'Project-Kisses.dc.html', '/hopp/'],
+      ['Hopp by Wix', 'Project-Hopp.dc.html', '/hopp/'],
       ['Eden Cinema', 'Project-Eden.dc.html', '/eden-cinema/'],
       ['Fetch / Guilty Pleasures', 'Project-Fetch.dc.html', '/fetch/'],
       ["Here's How It Happened", 'Project-Happened.dc.html', '/heres-how-it-happened/'],
@@ -98,7 +98,7 @@
     if (!bar || bar.querySelector('.mnav-foot')) return;
     var slug = slugMode();
     var urls = {
-      hopp: ['Project-Kisses.dc.html', '/hopp/'],
+      hopp: ['Project-Hopp.dc.html', '/hopp/'],
       eden: ['Project-Eden.dc.html', '/eden-cinema/'],
       fetch: ['Project-Fetch.dc.html', '/fetch/'],
       happened: ['Project-Happened.dc.html', '/heres-how-it-happened/'],
@@ -505,4 +505,60 @@
       build();
     }
   });
+})();
+
+/* Crisp project icons: the strip icons are redrawn at the exact device-pixel size
+   they show at, with every straight line on a whole pixel, so the 2px lines never blur across two pixels. */
+(function () {
+  var C = '#0D2565';
+  function px(v, o) { return Math.round(v) + o; }
+  function rect(m, x, y, w, h, rx, sw) {
+    var o = (sw % 2) / 2, x0 = px(m.x(x), o), y0 = px(m.y(y), o), x1 = px(m.x(x + w), o), y1 = px(m.y(y + h), o);
+    // keep the whole stroke inside the icon box, so no edge gets cut off
+    var hs = sw / 2;
+    x0 = Math.max(x0, hs); y0 = Math.max(y0, hs); x1 = Math.min(x1, m.W - hs); y1 = Math.min(y1, m.H - hs);
+    return '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '"' +
+      (rx ? ' rx="' + (rx * m.k).toFixed(2) + '"' : '') + ' stroke-width="' + sw + '"/>';
+  }
+  var ICONS = {
+    fetch: { vb: [-8, -8, 299, 222], draw: function (m, s) {
+      return rect(m, 0, 0, 283, 206, 0, s) + rect(m, 24, 128, 235, 42, 0, s); } },
+    hopp: { vb: [0, 0, 23, 46], draw: function (m, s, d) {
+      return rect(m, 1, 1, 21, 44, 5.6, s) + rect(m, 7.6, 3.9, 7.8, 3.4, 1.7, Math.max(1, Math.round(1.5 * d))); } },
+    hibi: { vb: [-1, -1, 227, 226], draw: function (m, s) {
+      // the fan sits at 80% around the square's centre, so it keeps air from the edges
+      var f = 0.8;
+      var t = 'transform="translate(' + m.x(0).toFixed(3) + ' ' + m.y(0).toFixed(3) + ') scale(' + m.k.toFixed(5) + ') translate(112.25 112) scale(' + f + ') translate(-112.25 -112)" stroke-width="' + (s / (m.k * f)).toFixed(4) + '" stroke-miterlimit="10"';
+      return rect(m, 4, 4, 216.5, 215.62, 46.48, s) +
+        '<path ' + t + ' d="M110.95 109.099c20.11 0 37.02 14.76 40.44 33.95h42.66c0-45.5-37.44-82.94-82.94-82.94s-82.6 37.06-82.93 82.33l42.39.31c3.54-19.06 20.39-33.65 40.38-33.65Z"/>' +
+        '<path ' + t + ' d="M70.57 142.76a40 40 0 0 0-.69 7.12l41.08.3h41.08c0-2.43-.23-4.81-.64-7.13"/>'; } }
+  };
+  function imgs() { return document.querySelectorAll('.fx-head > img'); }
+  function size() {
+    var d = window.devicePixelRatio || 1;
+    imgs().forEach(function (img) {
+      if (!img.dataset.crispSrc) {
+        img.dataset.crispSrc = img.getAttribute('src') || '';
+        img.dataset.crispW = img.style.width; img.dataset.crispH = img.style.height;
+      }
+      var key = (img.dataset.crispSrc.match(/(fetch|hopp|hibi)-icon-2px/) || [])[1];
+      img.style.width = img.dataset.crispW; img.style.height = img.dataset.crispH;
+      // layout size (not getBoundingClientRect), so a zoomed preview never shrinks the icon
+      var cw = img.offsetWidth, ch = img.offsetHeight;
+      if (!cw || !ch) return;
+      var W = Math.round(cw * d), H = Math.round(ch * d);
+      img.style.width = (W / d) + 'px'; img.style.height = (H / d) + 'px';
+      if (!key) return;
+      var ic = ICONS[key], vb = ic.vb, k = Math.min(W / vb[2], H / vb[3]);
+      var m = { W: W, H: H, k: k, x: function (v) { return (v - vb[0]) * k; }, y: function (v) { return (v - vb[1]) * k; } };
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H +
+        '"><g fill="none" stroke="' + C + '" shape-rendering="geometricPrecision">' + ic.draw(m, Math.max(1, Math.round(2 * d)), d) + '</g></svg>';
+      var src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+  }
+  window.addEventListener('resize', function () { requestAnimationFrame(size); });
+  window.addEventListener('load', size);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  [50, 200, 500, 1000, 2000, 3500].forEach(function (t) { setTimeout(size, t); });
 })();
