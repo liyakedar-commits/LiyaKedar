@@ -400,6 +400,10 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-about-mobile] > img[src*="about-portrait"] { order: -1; width: 46% !important; align-self: flex-start; }
   div[data-about-mobile] > div:nth-child(1) { order: 0; margin-bottom: 0 !important; }
   div[data-about-mobile] > div:nth-child(4) { order: 1; margin-top: 0 !important; margin-bottom: 0 !important; }
+  /* the arrow links give way to one quiet line at the bottom of the screen:
+     LinkedIn handle, e-mail and year, spread across the width */
+  div[data-about-mobile] > div:nth-child(4) { display: none !important; }
+  div[data-about-mobile] > div[data-am-bar] { order: 2; margin-top: auto !important; padding-top: 32px; font-size: 15px; line-height: 1.2; }
   /* the degree and city now sit inside the intro text, so their own lines are hidden */
   div[data-about-mobile] > div:nth-child(3) { display: none !important; }
   div[data-about-mobile] > div:nth-child(3) {
