@@ -366,7 +366,15 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   /* home: like the project pages, nothing runs edge to edge - the header rule,
      the pictures and the dividing lines all sit 16px in from the sides */
   div[data-home-header] { border-bottom: none !important; background: linear-gradient(#0D2565,#0D2565) center bottom / calc(100% - 32px) 2px no-repeat, #F8F8F6 !important; }
-  div[data-grid] { padding: 0 16px !important; box-sizing: border-box !important; }
+  div[data-grid] { padding: 0 16px 56px !important; box-sizing: border-box !important; }
+  /* home cards: the picture area is 28% shorter (80%, then 90% of that) (same width, background still
+     covers without stretching) and the object on top of it is 28% smaller.
+     Objects sized by height shrink with the box by themselves; the ones sized
+     by width get 72% of their width. */
+  div[data-grid] > a > div:first-child { aspect-ratio: 1.1944 / 1 !important; }
+  div[data-grid] > a img[src*="fetch-overlay"] { width: 48.96% !important; }
+  div[data-grid] > a img[src*="happened-overlay"] { width: 56.16% !important; }
+  div[data-grid] > a img[src*="hibi-overlay"] { width: 28.51% !important; }
   /* home cards: the same title block as the project pages - name 20, type 15, tags 13 */
   div[data-grid] > a > div:last-child { padding: 16px 0 18px !important; }
   div[data-grid] > a > div:last-child > div:nth-child(1) { font-size: 22px !important; line-height: 1.1 !important; }
@@ -375,13 +383,20 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   /* home: the header already draws its 2px rule - drop the extra 2px bar under it */
   div[data-home-header] + div[style*="height: 2px"], div[data-hero] + div[style*="height: 2px"] { display: none !important; }
   div[data-about-mobile] { padding-top: 16px !important; }
-  div[data-about-mobile] > div:nth-child(1) { font-size: 18px !important; line-height: 1.25 !important; padding: 0 !important; margin-bottom: -8px; }
+  div[data-about-mobile] > div:nth-child(1) { font-size: 18px !important; line-height: 1.25 !important; padding: 0 !important; margin-bottom: -8px; text-transform: none !important; }
   div[data-about-mobile] > div:nth-child(4) { font-size: 16px !important; gap: 10px !important; }
   div[data-about-mobile] > div:nth-child(4) svg { width: 16px !important; }
   /* about: the degree + city lines sit under the links, a touch smaller,
      as one tight two-line block */
+  /* about on a phone: a smaller portrait in the top-left corner, the intro
+     text under it, and the e-mail / LinkedIn links right after the text */
+  div[data-about-mobile] > img[src*="about-portrait"] { order: -1; width: 46% !important; align-self: flex-start; }
+  div[data-about-mobile] > div:nth-child(1) { order: 0; margin-bottom: 0 !important; }
+  div[data-about-mobile] > div:nth-child(4) { order: 1; margin-top: 0 !important; margin-bottom: 0 !important; }
+  /* the degree and city now sit inside the intro text, so their own lines are hidden */
+  div[data-about-mobile] > div:nth-child(3) { display: none !important; }
   div[data-about-mobile] > div:nth-child(3) {
-    order: 1;
+    order: 0;
     font-size: 14px !important;
     line-height: 1.35 !important;
   }
