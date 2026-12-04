@@ -397,7 +397,7 @@ div[data-nav-page] > a.mnav-foot { display: none; }
      as one tight two-line block */
   /* about on a phone: a smaller portrait in the top-left corner, the intro
      text under it, and the e-mail / LinkedIn links right after the text */
-  div[data-about-mobile] > img[src*="about-portrait"] { order: -1; width: 46% !important; align-self: flex-start; }
+  div[data-about-mobile] > img[src*="about-portrait"] { order: -1; width: 46% !important; align-self: flex-start; aspect-ratio: 0.92 !important; }
   div[data-about-mobile] > div:nth-child(1) { order: 0; margin-bottom: 0 !important; }
   div[data-about-mobile] > div:nth-child(4) { order: 1; margin-top: 0 !important; margin-bottom: 0 !important; }
   /* the arrow links give way to one quiet line at the bottom of the screen:
