@@ -176,6 +176,13 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-fm-tags] { font-family: 'Merriweather', serif; font-style: italic; font-size: 13px; line-height: 1.4; margin-top: 12px; }
   body.fm-on .hopp-textcol[aria-hidden="true"] { display: none !important; }
   div[data-fm-desc] { display: block !important; font-family: 'Authentic Sans 90', sans-serif; font-size: 16px; line-height: 1.35; color: #0D2565; }
+  /* air under the project text before the next picture */
+  div[data-fm-desc] { margin-bottom: 40px !important; }
+  /* eden on a phone: the posters one after another, no sideways loop */
+  div[data-eden-marquee] { width: 100% !important; height: auto !important; overflow: visible !important; }
+  div[data-eden-marquee] > div { flex-direction: column !important; width: 100% !important; height: auto !important; animation: none !important; gap: 24px; }
+  div[data-eden-marquee] > div > img { width: 100% !important; height: auto !important; margin: 0 !important; position: static !important; }
+  div[data-eden-marquee] > div > img:nth-of-type(n+8) { display: none !important; }
   div[data-fm-nav] { display: flex !important; height: 56px; box-sizing: border-box; padding: 0 16px; align-items: center; justify-content: space-between; background: linear-gradient(#0D2565,#0D2565) center top / calc(100% - 32px) 2px no-repeat, #F8F8F6; margin-top: 24px; }
   div[data-fm-nav] a { display: flex; align-items: center; padding: 10px 0; }
   /* arrows sit in from the edges, with room below them before the end of the page */
@@ -435,16 +442,18 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-vccollage] [data-vcfill]:has(img[src*="lumi"]) { order: 13; align-self: stretch !important; }
   div[data-vccollage] [data-vcfill]:has(img[src*="lumi"]) > img { position: absolute !important; inset: 0; height: 100% !important; object-fit: cover; object-position: top; }
   div[data-vccollage] img[src*="sofa"] { order: 14; grid-column: 1 / -1 !important; }
-  /* hibi: the top three screens become a sideways loop like the row below */
-  body.hibi-topm div[data-hibi-top] { display: none !important; }
-  div[data-hibi-topm] { grid-column: 1 / -1; grid-row: 1; margin: 0 -16px !important; width: 100vw !important; max-width: none !important; overflow: hidden; padding: 6px 0 10px !important; }
-  div[data-hibi-topm-track] { display: flex; align-items: flex-start; width: max-content; animation: hibiScreens 40s linear infinite; }
-  div[data-hibi-topm-cell] { flex: none; width: 186px; margin-right: 26px; }
+  /* hibi on a phone: the two cap photos one after another, rounded like the screens */
+  div[data-hibi-wear] > div { flex-direction: column !important; aspect-ratio: auto !important; gap: 20px; }
+  div[data-hibi-wear] > div > img { flex: none !important; width: 100% !important; height: auto !important; border-radius: 16px; }
+  /* hibi on a phone: the three top screens one after another (no sideways loop) */
+  body div[data-hibi-top] { flex-direction: column !important; align-items: center !important; gap: 32px !important; padding: 0 !important; overflow: visible !important; }
+  body div[data-hibi-top] > div { flex: none !important; width: 68% !important; }
+  body div[data-hibi-top] > div[data-fm-desc] { width: 100% !important; align-self: stretch; }
   /* hibi icons on a phone: back to the still 3-column grid (no loop) */
   div[style*="repeat(5"] > div[data-hibi-icons] { margin: 42px 0 42px !important; width: auto !important; overflow: visible !important; }
   div[data-hibi-icons] > div {
     animation: none !important; width: auto !important; display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; row-gap: 40px; padding: 0 12px; box-sizing: border-box;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 32px; padding: 0 36px; box-sizing: border-box;
   }
   div[data-hibi-icons] > div > div { width: auto !important; height: auto !important; margin: 0 !important; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
   div[data-hibi-icons] > div > div:nth-child(n+13) { display: none !important; }
@@ -561,4 +570,6 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-dolls] { padding: 14px 0 !important; }
   div[data-doll] { padding-right: 8vw !important; }
   div[data-doll] > img { height: 36vw !important; }
+  /* a livelier pace on a phone (about 50px a second) */
+  div[data-dolls-track] { animation-duration: 32s !important; }
 }

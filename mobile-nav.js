@@ -635,6 +635,11 @@
         first = vis[0];
         // a column that holds several visuals: look inside it for the first one
         var inner = kidsOf(first).filter(visual);
+        // a plain wrapper around one column (e.g. the Eden posters): look through it
+        if (inner.length === 1) {
+          var deeper = kidsOf(inner[0]).filter(visual);
+          if (deeper.length >= 2 && deeper[1].getBoundingClientRect().top >= deeper[0].getBoundingClientRect().bottom - 2) { box = first; continue; }
+        }
         if (inner.length < 2) break;
         var r0 = inner[0].getBoundingClientRect(), r1 = inner[1].getBoundingClientRect();
         if (r1.top < r0.bottom - 2) break; // side by side: it is one row, keep it whole
@@ -643,7 +648,8 @@
       if (first) {
         d.style.setProperty('order', getComputedStyle(first).order, 'important');
         first.parentNode.insertBefore(d, first.nextSibling);
-        // keep the text close to the image above it (same 14px as Fetch)
+        // the text keeps some air from the picture above it
+        var GAP = 28;
         var snug = function () {
           // bottom of the lowest picture actually seen inside the first block
           var ref = first.getBoundingClientRect().height ? first : (d.previousElementSibling || first);
@@ -662,7 +668,7 @@
           if (!low) low = ref.getBoundingClientRect().bottom;
           var gap = d.getBoundingClientRect().top - low;
           var mt = parseFloat(getComputedStyle(d).marginTop) || 0;
-          if (Math.abs(gap - 14) > 1) d.style.setProperty('margin-top', (mt + 14 - gap) + 'px', 'important');
+          if (Math.abs(gap - GAP) > 1) d.style.setProperty('margin-top', (mt + GAP - gap) + 'px', 'important');
         };
         snug(); setTimeout(snug, 600); setTimeout(snug, 2000);
       } else if (main) main.insertBefore(d, main.firstChild);
@@ -685,48 +691,6 @@
   var id = setInterval(function () { tries++; if (build() || tries > 40) clearInterval(id); }, 250);
 })();
 
-/* hibi on a phone: the three top screens run as a sideways loop, the same size
-   and pace as the screens row further down, instead of three small phones */
-(function () {
-  if (!window.matchMedia('(max-width: 700px)').matches) return;
-  var tries = 0;
-  var id = setInterval(function () {
-    tries++;
-    var top = document.querySelector('[data-hibi-top]');
-    if (top && top.children.length >= 3 && !document.querySelector('[data-hibi-topm]')) {
-      clearInterval(id);
-      var box = document.createElement('div');
-      box.setAttribute('data-hibi-topm', '');
-      var track = document.createElement('div');
-      track.setAttribute('data-hibi-topm-track', '');
-      for (var r = 0; r < 2; r++) {
-        for (var i = 0; i < top.children.length; i++) {
-          var cell = document.createElement('div');
-          cell.setAttribute('data-hibi-topm-cell', '');
-          var dev = top.children[i].querySelector('[data-hibi-device]');
-          if (!dev) continue;
-          var c = dev.cloneNode(true);
-          c.style.width = '100%';
-          cell.appendChild(c);
-          track.appendChild(cell);
-        }
-      }
-      box.appendChild(track);
-      top.parentNode.insertBefore(box, top.nextSibling);
-      // the project text follows the screens, not the hidden original row
-      var desc = document.querySelector('[data-fm-desc]');
-      if (desc && desc.previousElementSibling === top) top.parentNode.insertBefore(desc, box.nextSibling);
-      document.body.classList.add('hibi-topm');
-      var vids = box.querySelectorAll('video');
-      for (var v = 0; v < vids.length; v++) {
-        vids[v].muted = true; vids[v].loop = true; vids[v].playsInline = true;
-        vids[v].setAttribute('muted', ''); vids[v].setAttribute('playsinline', '');
-        try { var pr = vids[v].play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
-      }
-    }
-    if (tries > 40) clearInterval(id);
-  }, 250);
-})();
 
 /* hopp on a phone: the four template screens run as a sideways loop (like the
    hibi screens) instead of a small 2x2 grid. The screens stay where React put
@@ -760,3 +724,35 @@
   }, 250);
 })();
 
+
+/* every looping video on the site plays by itself on phones too. iOS only
+   autoplays a video that is muted and inline, and React does not always write
+   those as attributes, so set them here, start each video when it comes into
+   view, and try again on the first touch if the phone was holding back. */
+(function () {
+  var prep = function (v) {
+    if (v.__lk) return; v.__lk = 1;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = v.loop || v.hasAttribute('loop');
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    if (v.preload === 'none') v.preload = 'auto';
+  };
+  var play = function (v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && e.target.paused && e.target.autoplay) play(e.target); });
+  }, { rootMargin: '200px 0px' }) : null;
+  var scan = function () {
+    var vs = document.querySelectorAll('video');
+    for (var i = 0; i < vs.length; i++) {
+      var v = vs[i];
+      if (!v.__lk) { prep(v); if (io) io.observe(v); else play(v); }
+    }
+  };
+  scan();
+  var n = 0, id = setInterval(function () { scan(); if (++n > 40) clearInterval(id); }, 250);
+  var wake = function () {
+    var vs = document.querySelectorAll('video');
+    for (var i = 0; i < vs.length; i++) if (vs[i].paused && vs[i].autoplay) play(vs[i]);
+  };
+  document.addEventListener('touchstart', wake, { passive: true, once: true });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
+})();

@@ -143,7 +143,7 @@ a { color: inherit; text-decoration: none; }
   </div>
   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:start;padding:0 24px;position:relative;z-index:2;background:#F8F8F6">
     <div data-anem="" style="grid-column:1 / -1;grid-row:1;justify-self:center;width:min(calc(100vw - 48px), calc((100vh - 150px) * 16 / 9))">
-      <video ref="{{ dollsVideo }}" src="/assets/happened-anemones.webm" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="width:100%;height:auto;display:block"></video>
+      <video ref="{{ dollsVideo }}" src="/assets/happened-anemones.mp4" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="width:100%;height:auto;display:block"></video>
     </div>
     <!-- two frames side by side, before the fish -->
     <div data-frame-pair="" style="grid-column:1 / -1;grid-row:2;margin-top:calc(clamp(96px,9vw,160px) - 20px);--aw:min(calc(100vw - 48px), calc((100vh - 150px) * 16 / 9));display:grid;grid-template-columns:calc(50vw - var(--aw) * 0.1 - 24px) minmax(0,1fr);gap:24px;align-items:start">
@@ -157,7 +157,7 @@ a { color: inherit; text-decoration: none; }
   </div>
   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:start;padding:0 24px;position:relative;z-index:2;background:#F8F8F6">
     <!-- slow tin video, above the grandma / mother pair -->
-    <div data-rec="" style="grid-column:1 / -1;grid-row:1;justify-self:center;--aw:min(calc(100vw - 48px), calc((100vh - 150px) * 16 / 9));width:var(--aw);aspect-ratio:3450 / 1920;overflow:hidden"><video ref="{{ recVideo }}" src="/assets/happened-recording.webm?v=2" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" disablePictureInPicture="{{ true }}" style="width:100%;height:auto;display:block;pointer-events:none"></video></div>
+    <div data-rec="" style="grid-column:1 / -1;grid-row:1;justify-self:center;--aw:min(calc(100vw - 48px), calc((100vh - 150px) * 16 / 9));width:var(--aw);aspect-ratio:3450 / 1920;overflow:hidden"><video ref="{{ recVideo }}" src="/assets/happened-recording.mp4?v=2" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" disablePictureInPicture="{{ true }}" style="width:100%;height:auto;display:block;pointer-events:none"></video></div>
     <!-- second pair of frames: grandma / mother -->
     <div data-frame-pair="" style="grid-column:1 / -1;grid-row:2;margin-top:calc(clamp(96px,9vw,160px) - 20px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:start">
       <img src="/assets/happened-frame-grandma.webp" alt="" style="grid-column:1 / span 3;width:100%;height:auto;display:block">
@@ -168,7 +168,7 @@ a { color: inherit; text-decoration: none; }
     <div style="grid-column:2 / span 3;display:flex;flex-direction:column;gap:20px">
       <!-- fish gif: same size as the anemone video, last before the dolls -->
       <div ref="{{ tinBlock }}" data-tin="" style="--aw:min(calc(100vw - 48px), calc((100vh - 150px) * 16 / 9));width:var(--aw);margin-left:calc(50% - var(--aw) / 2);margin-top:0">
-        <video src="/assets/happened-tin.webm" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="width:100%;height:auto;display:block"></video>
+        <video src="/assets/happened-tin.mp4" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="width:100%;height:auto;display:block"></video>
       </div>
       <div data-collage style="margin-top:calc(clamp(96px,9vw,160px) - 20px - 3vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:center">
         <div data-dolls aria-hidden="true" style="grid-column:1 / -1;overflow:hidden;padding:3vw 0;width:100vw;margin-left:calc(50% - 50vw)">{{ dollsRow }}</div>
@@ -318,9 +318,11 @@ class Component extends DCLogic {
   _dollsRow() {
     if (this._dollsEl) return this._dollsEl;
     const names = ['cream', 'black', 'floral', 'green', 'red'];
+    // each doll keeps its own width before its picture has loaded, so the loop never has holes
+    const ratio = { cream: 290 / 548, black: 298 / 548, floral: 290 / 548, green: 290 / 548, red: 288 / 548 };
     const kids = [];
     for (let s = 0; s < 6; s++) names.forEach((n, i) => kids.push(React.createElement('div', { key: s + '-' + i, 'data-doll': '', style: { flex: 'none', paddingRight: '5.3vw' } },
-      React.createElement('img', { src: '/assets/happened-doll-' + n + '.webp', alt: '', draggable: false, style: { height: '20.5vw', width: 'auto', display: 'block' } }))));
+      React.createElement('img', { src: '/assets/happened-doll-' + n + '.webp', alt: '', draggable: false, loading: 'eager', decoding: 'async', style: { height: '20.5vw', width: 'auto', aspectRatio: String(ratio[n]), display: 'block' } }))));
     this._dollsEl = React.createElement('div', { 'data-dolls-track': '', style: { display: 'flex', width: 'max-content', animation: 'dollsMarquee 54.6s linear infinite', willChange: 'transform', backfaceVisibility: 'hidden' } }, kids);
     return this._dollsEl;
   }
