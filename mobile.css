@@ -178,6 +178,16 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-fm-desc] { display: block !important; font-family: 'Authentic Sans 90', sans-serif; font-size: 16px; line-height: 1.35; color: #0D2565; }
   /* air under the project text before the next picture */
   div[data-fm-desc] { margin-bottom: 40px !important; }
+  /* eden: the brochure photo keeps the page margins on a phone */
+  img[data-eden-covers] { width: 100% !important; }
+  div[data-eden-logo-row] { flex-direction: column-reverse !important; align-items: stretch !important; gap: 20px !important; margin-top: 0 !important; }
+  div[data-eden-logo-row] > * { flex: none !important; width: 100% !important; margin-right: 0 !important; }
+  p[data-eden-logo-text] { font-size: 16px !important; line-height: 1.35 !important; }
+  p[data-eden-cap] { white-space: normal !important; max-width: none !important; width: auto !important; align-self: stretch !important; padding: 0 !important; margin: 0 !important; font-size: 16px !important; line-height: 1.35 !important; }
+  p[data-eden-cap="posters"] { display: none !important; }
+  div[data-eden-merch] { flex-direction: column; gap: 0 !important; }
+  div[data-eden-merch] > img { width: 100% !important; flex: none !important; }
+  div[data-eden-col] > div[style*="isolation: isolate"] { width: 100% !important; }
   /* eden on a phone: the posters one after another, no sideways loop */
   div[data-eden-marquee] { width: 100% !important; height: auto !important; overflow: visible !important; }
   div[data-eden-marquee] > div { flex-direction: column !important; width: 100% !important; height: auto !important; animation: none !important; gap: 24px; }
