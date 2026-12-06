@@ -1,4 +1,10 @@
 @font-face { font-family: 'Merriweather'; src: url("assets/fonts/merriweather-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: block; }
+/* one cursor everywhere on a computer: the custom arrow, also over links,
+   the hover words and anything the page redraws under the mouse (no system
+   hand, no system arrow, no text beam). */
+@media (hover: hover) and (pointer: fine) {
+  html, body, body * { cursor: url("assets/cursor.svg") 2 2, default !important; }
+}
 /* Mobile layer (<=700px). Desktop keeps its inline styles untouched;
    these overrides only switch on for phone widths. */
 
@@ -179,8 +185,9 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   /* air under the project text before the next picture */
   div[data-fm-desc] { margin-bottom: 40px !important; }
   /* eden: the brochure photo keeps the page margins on a phone */
-  img[data-eden-covers] { width: 100% !important; }
-  div[data-eden-logo-row] { flex-direction: column-reverse !important; align-items: stretch !important; gap: 20px !important; margin-top: 0 !important; }
+  img[data-eden-covers] { width: 100% !important; margin-top: 32px !important; }
+  div[data-eden-tees] { width: 100% !important; }
+  div[data-eden-logo-row] { flex-direction: column-reverse !important; align-items: stretch !important; gap: 20px !important; margin-top: 58px !important; }
   div[data-eden-logo-row] > * { flex: none !important; width: 100% !important; margin-right: 0 !important; }
   p[data-eden-logo-text] { font-size: 16px !important; line-height: 1.35 !important; }
   p[data-eden-cap] { white-space: normal !important; max-width: none !important; width: auto !important; align-self: stretch !important; padding: 0 !important; margin: 0 !important; font-size: 16px !important; line-height: 1.35 !important; }
@@ -329,10 +336,10 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-about-stage] { display: none !important; }
   div[data-about-mobile] { display: flex !important; order: 1 !important; flex: 1 0 auto; padding-bottom: 18px !important; }
 
-  /* eden: the three event-programme brochures close the page */
+  /* eden: the brochure spread follows the brochure photo */
   div:has(> img[src*="eden-brochure-"]),
   div:has(> img[src*="eden-doko-"]),
-  div:has(> img[src*="eden-june-"]) { order: 1 !important; }
+  div:has(> img[src*="eden-june-"]) { margin-top: 32px !important; }
 
   /* eden: desktop offsets between the stacked pieces give way to the uniform gap */
   div[style*="repeat(5"] div[style*="margin-top: 96px"],
