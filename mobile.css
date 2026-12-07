@@ -12,6 +12,10 @@
    even if they were added while the window was narrow */
 div[data-nav-page] > a.mnav-foot { display: none; }
 
+/* the phone-only title, description and arrows that mobile-nav.js adds stay
+   hidden on a wider window, even when the page first loaded narrow */
+div[data-fm-title], div[data-fm-desc], div[data-fm-nav] { display: none; }
+
 @media (max-width: 700px) {
 
   /* no visible scrollbar on a phone */
@@ -474,7 +478,7 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[style*="repeat(5"] > div[data-hibi-icons] { margin: 42px 0 42px !important; width: auto !important; overflow: visible !important; }
   div[data-hibi-icons] > div {
     animation: none !important; width: auto !important; display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 32px; padding: 0 36px; box-sizing: border-box;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 40px !important; row-gap: 32px !important; padding: 0 36px; box-sizing: border-box;
   }
   div[data-hibi-icons] > div > div { width: auto !important; height: auto !important; margin: 0 !important; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
   div[data-hibi-icons] > div > div:nth-child(n+13) { display: none !important; }
@@ -593,4 +597,24 @@ div[data-nav-page] > a.mnav-foot { display: none; }
   div[data-doll] > img { height: 36vw !important; }
   /* a livelier pace on a phone (about 50px a second) */
   div[data-dolls-track] { animation-duration: 32s !important; }
+}
+@media (max-width: 700px) {
+  body div[data-hopp-blocks-text] { width: 100% !important; }
+}
+@media (max-width: 700px) {
+  body div[data-hopp-blocks-last] { width: 100% !important; }
+}
+@media (max-width: 700px) {
+  /* hopp: the templates caption sits under the screens on a computer only,
+     like the posters caption on eden */
+  body p[data-hopp-cap="templates"] { display: none !important; }
+}
+@media (max-width: 700px) {
+  /* hopp visual content: its text opens the collage, both full width */
+  div[data-col="img"] > div[data-vc-text] { order: 6 !important; width: 100% !important; margin-top: 56px !important; }
+  div[data-vc-text] > div { width: 100% !important; }
+  div[data-col="img"] > div[data-vccollage] { width: 100% !important; }
+}
+@media (max-width: 700px) {
+  body div[data-hopp-lock-text] { width: 100% !important; margin-bottom: 8px !important; }
 }

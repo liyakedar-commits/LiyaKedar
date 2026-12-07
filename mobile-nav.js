@@ -697,7 +697,7 @@
    them; the row just drifts left and the screen that leaves on the left is
    moved to the back of the line with the flex `order`. */
 (function () {
-  if (!window.matchMedia('(max-width: 700px)').matches) return;
+  var mq = window.matchMedia('(max-width: 700px)');
   var SPEED = 16, GAP = 24; // px per second, like the hibi rows
   var tries = 0;
   var id = setInterval(function () {
@@ -706,12 +706,28 @@
     var screens = grid ? grid.querySelectorAll('[data-hopp-screen]') : [];
     if (screens.length >= 4) {
       clearInterval(id);
-      document.body.classList.add('hopp-loop');
-      var x = 0, last = performance.now(), seq = [].slice.call(screens);
-      seq.forEach(function (s, i) { s.style.order = i; });
+      var x = 0, last = performance.now(), seq = [].slice.call(screens), on = false;
+      var orig = seq.slice();
       var n = seq.length;
       var tick = function (now) {
         var dt = Math.min(100, now - last); last = now;
+        // only on a phone-width window: a computer window (or one widened
+        // after loading) keeps the screens still, in their original order
+        if (!mq.matches) {
+          if (on) {
+            on = false; x = 0; seq = orig.slice();
+            document.body.classList.remove('hopp-loop');
+            grid.style.transform = '';
+            seq.forEach(function (s) { s.style.order = ''; });
+          }
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (!on) {
+          on = true;
+          document.body.classList.add('hopp-loop');
+          seq.forEach(function (s, i) { s.style.order = i; });
+        }
         x -= SPEED * dt / 1000;
         var first = seq[0], w = first.getBoundingClientRect().width + GAP;
         if (w > GAP && -x >= w) { x += w; seq.push(seq.shift()); seq.forEach(function (s, i) { s.style.order = i; }); }
@@ -755,4 +771,59 @@
   };
   document.addEventListener('touchstart', wake, { passive: true, once: true });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
+})();
+
+/* home hero on a computer: each hover word gets a fixed, invisible hit box the
+   size of the word in its normal font. When "typography" swaps the font the
+   word shrinks or moves, and without this the mouse would slip off it and the
+   page would flicker between states. The boxes pass enter / leave / click on
+   to the word, so the page's own hover logic stays as it is. */
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var tries = 0;
+  var id = setInterval(function () {
+    tries++;
+    var words = document.querySelectorAll('[data-hover-trigger]');
+    var h1 = words.length && words[0].closest('h1');
+    if (!h1) { if (tries > 40) clearInterval(id); return; }
+    clearInterval(id);
+    var host = h1.parentElement;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    var layer = document.createElement('div');
+    layer.setAttribute('data-hover-hits', '');
+    layer.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:5';
+    host.appendChild(layer);
+    var hits = [];
+    [].forEach.call(words, function (w) {
+      w.style.pointerEvents = 'none';
+      var hb = document.createElement('div');
+      hb.style.cssText = 'position:absolute;pointer-events:auto;background:transparent';
+      hb.addEventListener('mouseenter', function () {
+        // React reads enter/leave from "mouseout" (where the mouse came from → where it went)
+        host.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: w }));
+      });
+      hb.addEventListener('mouseleave', function () {
+        w.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: host }));
+      });
+      hb.addEventListener('click', function () { w.click(); });
+      layer.appendChild(hb);
+      hits.push([w, hb]);
+    });
+    var measure = function () {
+      // only measure while the words are in their normal font
+      if (getComputedStyle(h1).fontFamily.indexOf('Sloop') !== -1) return;
+      var hr = host.getBoundingClientRect();
+      hits.forEach(function (p) {
+        var r = p[0].getBoundingClientRect();
+        p[1].style.left = (r.left - hr.left) + 'px';
+        p[1].style.top = (r.top - hr.top - 8) + 'px';
+        p[1].style.width = r.width + 'px';
+        p[1].style.height = (r.height + 16) + 'px';
+      });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    setTimeout(measure, 800); setTimeout(measure, 2500);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  }, 250);
 })();
