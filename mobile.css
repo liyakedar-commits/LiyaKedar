@@ -196,11 +196,11 @@ div[data-fm-title], div[data-fm-desc], div[data-fm-nav] { display: none; }
   p[data-eden-logo-text] { font-size: 16px !important; line-height: 1.35 !important; }
   p[data-eden-cap] { white-space: normal !important; max-width: none !important; width: auto !important; align-self: stretch !important; padding: 0 !important; margin: 0 !important; font-size: 16px !important; line-height: 1.35 !important; }
   p[data-eden-cap="posters"] { display: none !important; }
-  div[data-eden-merch] { flex-direction: column; gap: 0 !important; }
+  div[data-eden-merch] { flex-direction: column; gap: 0 !important; width: 100% !important; padding: 0 !important; }
   div[data-eden-merch] > img { width: 100% !important; flex: none !important; }
   div[data-eden-col] > div[style*="isolation: isolate"] { width: 100% !important; }
   /* eden on a phone: the posters one after another, no sideways loop */
-  div[data-eden-marquee] { width: 100% !important; height: auto !important; overflow: visible !important; }
+  div[data-eden-marquee] { margin-top: 0 !important; width: 100% !important; height: auto !important; overflow: visible !important; }
   div[data-eden-marquee] > div { flex-direction: column !important; width: 100% !important; height: auto !important; animation: none !important; gap: 24px; }
   div[data-eden-marquee] > div > img { width: 100% !important; height: auto !important; margin: 0 !important; position: static !important; }
   div[data-eden-marquee] > div > img:nth-of-type(n+8) { display: none !important; }
@@ -624,4 +624,28 @@ div[data-fm-title], div[data-fm-desc], div[data-fm-nav] { display: none; }
 }
 @media (max-width: 700px) {
   body img[data-eden-brochures-sky] { width: 100% !important; margin-top: 32px !important; }
+}
+@media (max-width: 700px) {
+  /* eden: the brochure spread and the sky photo stack on a phone */
+  body div[data-eden-brochure-row] { flex-direction: column !important; gap: 14px !important; margin-top: 32px !important; padding: 0 !important; }
+  body div[data-eden-brochure-row] > * { flex: none !important; width: 100% !important; margin-top: 0 !important; }
+}
+@media (max-width: 700px) {
+  /* eden: the brochure spread and the sky photo stack on a phone */
+  body div[data-eden-brochure-row] { flex-direction: column !important; gap: 14px !important; margin-top: 32px !important; padding: 0 !important; }
+  body div[data-eden-brochure-row] > * { flex: none !important; width: 100% !important; margin-top: 0 !important; }
+}
+@media (max-width: 700px) {
+  /* eden colour palette: swatches above the text, like the logo row */
+  div[data-eden-color-row] { flex-direction: column-reverse !important; align-items: stretch !important; gap: 20px !important; margin-top: 40px !important; }
+  div[data-eden-color-row] > * { flex: none !important; width: 100% !important; margin-right: 0 !important; }
+  p[data-eden-color-text] { font-size: 16px !important; line-height: 1.35 !important; }
+  div[data-eden-swatches] { gap: 10px !important; width: auto !important; align-self: flex-start !important; }
+  div[data-eden-swatches] > div { flex: none !important; width: 52px !important; }
+}
+@media (max-width: 700px) {
+  body div[data-eden-merch-tees] { margin-top: 0 !important; }
+}
+@media (max-width: 700px) {
+  body img[data-eden-wall] { width: 100% !important; margin-bottom: 0 !important; }
 }
