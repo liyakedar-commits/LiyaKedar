@@ -649,3 +649,47 @@ div[data-fm-title], div[data-fm-desc], div[data-fm-nav] { display: none; }
 @media (max-width: 700px) {
   body img[data-eden-wall] { width: 100% !important; margin-bottom: 0 !important; }
 }
+@media (max-width: 700px) {
+  /* hopp templates: no carousel on a phone, the screens stack one after another */
+  div:has(> div[data-hopp-grid]) { height: auto !important; clip-path: none !important; padding: 8px 0 0 !important; }
+  div[data-hopp-grid] { flex-direction: column !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; gap: 28px !important; width: 100% !important; transform: none !important; }
+  div[data-hopp-grid] > div[data-hopp-screen] { width: 78% !important; order: 0 !important; box-shadow: none !important; }
+}
+@media (max-width: 700px) {
+  /* hopp: the description opens the page, above the stacked screens */
+  div[data-fm-desc][data-fm-desc-top] { margin: -12px 0 24px !important; }
+}
+@media (max-width: 700px) {
+  /* hopp add-blocks illustrations: pairs side by side on a phone, each pair the
+     same height (widths follow the images' own proportions) */
+  body div[data-hopp-blocks-grid] { flex-direction: row !important; flex-wrap: wrap !important; gap: 12px !important; }
+  body div[data-hopp-blocks-grid] > div:not([data-rev]) { display: contents !important; }
+  body div[data-hopp-blocks-grid] > div[data-rev] { width: 100% !important; }
+  body div[data-hopp-blocks-grid] > div[data-rev] img { width: 100% !important; }
+  body div[data-hopp-blocks-grid] > img[data-rev] { width: 100% !important; order: 5; margin: 0 !important; }
+  body div[data-hopp-blocks-grid] > div[data-rev]:has(img[src*="bookings-panel"]) { order: 8; }
+  body div[data-hopp-blocks-grid] > div:not([data-rev]) > img { flex: none !important; height: auto !important; margin: 0 !important; }
+  body div[data-hopp-blocks-grid] img[src*="tiktok-full"], body div[data-hopp-blocks-grid] img[src*="insta-full"] { width: calc((100% - 12px) * 0.4266) !important; }
+  body div[data-hopp-blocks-grid] img[src*="appointment"], body div[data-hopp-blocks-grid] img[src*="block-course"] { width: calc((100% - 12px) * 0.5734) !important; }
+  body div[data-hopp-blocks-grid] img[src*="add-music"] { width: calc((100% - 12px) * 0.4273) !important; }
+  body div[data-hopp-blocks-grid] img[src*="add-ticket"] { width: calc((100% - 12px) * 0.5727) !important; }
+  body div[data-hopp-blocks-grid] img[src*="add-youtube"] { width: calc((100% - 12px) * 0.5957) !important; }
+  body div[data-hopp-blocks-grid] img[src*="add-blog"] { width: calc((100% - 12px) * 0.4043) !important; }
+  /* order: tiktok + appointment, instagram + course, links modal, music + ticket, bookings panel, youtube + blog (the commerce panel now sits above the grid) */
+  body div[data-hopp-blocks-grid] img[src*="tiktok-full"] { order: 1; }
+  body div[data-hopp-blocks-grid] img[src*="appointment"] { order: 2; }
+  body div[data-hopp-blocks-grid] img[src*="insta-full"] { order: 3; }
+  body div[data-hopp-blocks-grid] img[src*="block-course"] { order: 4; }
+  body div[data-hopp-blocks-grid] img[src*="add-music"] { order: 6; }
+  body div[data-hopp-blocks-grid] img[src*="add-ticket"] { order: 7; }
+  body div[data-hopp-blocks-grid] img[src*="add-youtube"] { order: 9; }
+  body div[data-hopp-blocks-grid] img[src*="add-blog"] { order: 10; }
+}
+@media (max-width: 700px) {
+  /* hopp collage: the Nora services page no longer runs full width - it sits in
+     the left column beside the coffee photo and the Lumi page, like TicketNest */
+  div[data-vccollage] [data-vcfill]:has(img[src*="services-nora"]) { order: 11; grid-column: 1 !important; grid-row: span 2; align-self: stretch !important; height: 100%; }
+  div[data-vccollage] [data-vcfill]:has(img[src*="services-nora"]) > img { position: absolute !important; inset: 0; height: 100% !important; object-fit: cover; object-position: top; }
+  div[data-vccollage] img[src*="coffee"] { grid-column: 2 !important; }
+  div[data-vccollage] [data-vcfill]:has(img[src*="lumi"]) { grid-column: 2 !important; aspect-ratio: 1; height: auto; }
+}

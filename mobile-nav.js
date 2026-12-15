@@ -647,7 +647,10 @@
       }
       if (first) {
         d.style.setProperty('order', getComputedStyle(first).order, 'important');
-        first.parentNode.insertBefore(d, first.nextSibling);
+        // hopp: the screens stack on a phone, so the text opens the page above them
+        var hoppTop = first.matches('div:has(> div[data-hopp-grid]), div:has(div[data-hopp-grid])') || first.matches('div[data-hopp-grid]');
+        if (hoppTop) { d.setAttribute('data-fm-desc-top', ''); first.parentNode.insertBefore(d, first); }
+        else first.parentNode.insertBefore(d, first.nextSibling);
         // the text keeps some air from the picture above it
         var GAP = 28;
         var snug = function () {
@@ -670,7 +673,7 @@
           var mt = parseFloat(getComputedStyle(d).marginTop) || 0;
           if (Math.abs(gap - GAP) > 1) d.style.setProperty('margin-top', (mt + GAP - gap) + 'px', 'important');
         };
-        snug(); setTimeout(snug, 600); setTimeout(snug, 2000);
+        if (!hoppTop) { snug(); setTimeout(snug, 600); setTimeout(snug, 2000); }
       } else if (main) main.insertBefore(d, main.firstChild);
     }
     // previous / next at the end
@@ -697,7 +700,9 @@
    them; the row just drifts left and the screen that leaves on the left is
    moved to the back of the line with the flex `order`. */
 (function () {
-  var mq = window.matchMedia('(max-width: 700px)');
+  // the phone carousel is retired: on a phone the screens now stack and
+  // scroll one after another (mobile.css), so the loop never switches on
+  var mq = { matches: false };
   var SPEED = 16, GAP = 24; // px per second, like the hibi rows
   var tries = 0;
   var id = setInterval(function () {
@@ -826,4 +831,67 @@
     setTimeout(measure, 800); setTimeout(measure, 2500);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }, 250);
+})();
+
+
+/* hopp on a phone: there is no hover, so each template screen plays its page by
+   itself like a video - while it is on screen it scrolls slowly down, rests at
+   the bottom, glides back to the top and starts again. Off screen it pauses. */
+(function () {
+  if (!window.matchMedia || !window.IntersectionObserver) return;
+  var mq = window.matchMedia('(max-width: 700px)');
+  var SPEED = 0.05, REST = 1400; // px per ms, ms at each end
+  var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function play(card) {
+    var st = card._auto || (card._auto = { on: false, raf: 0, wait: 0 });
+    if (st.on) return;
+    st.on = true;
+    var last = null;
+    var tick = function (t) {
+      if (!st.on) return;
+      var sc = card.querySelector('[class$="-scroll"]');
+      if (!sc || !mq.matches) { st.raf = requestAnimationFrame(tick); last = null; return; }
+      var max = sc.scrollHeight - sc.clientHeight;
+      if (st.y == null) st.y = sc.scrollTop;
+      if (last !== null) st.y += (t - last) * SPEED;
+      last = t;
+      if (st.y >= max - 1) {
+        sc.scrollTop = max;
+        st.wait = setTimeout(function () {
+          if (!st.on) return;
+          sc.scrollTo({ top: 0, behavior: 'smooth' });
+          st.wait = setTimeout(function () { st.y = 0; last = null; if (st.on) st.raf = requestAnimationFrame(tick); }, REST);
+        }, REST);
+        return;
+      }
+      sc.scrollTop = st.y;
+      st.raf = requestAnimationFrame(tick);
+    };
+    st.wait = setTimeout(function () { st.raf = requestAnimationFrame(tick); }, 500);
+  }
+  function pause(card) {
+    var st = card._auto; if (!st) return;
+    st.on = false; cancelAnimationFrame(st.raf); clearTimeout(st.wait);
+    var sc = card.querySelector('[class$="-scroll"]');
+    if (sc) st.y = sc.scrollTop;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.35 && mq.matches) play(e.target); else pause(e.target);
+    });
+  }, { threshold: [0, 0.35, 0.7] });
+  function bind() {
+    var cards = document.querySelectorAll('div[data-hopp-screen]');
+    for (var i = 0; i < cards.length; i++) {
+      if (seen ? seen.has(cards[i]) : cards[i]._autoBound) continue;
+      if (seen) seen.add(cards[i]); else cards[i]._autoBound = true;
+      io.observe(cards[i]);
+    }
+    return cards.length >= 4;
+  }
+  var n = 0, id = setInterval(function () { n++; if (bind() || n > 60) clearInterval(id); }, 300);
+  if (mq.addEventListener) mq.addEventListener('change', function () {
+    var cards = document.querySelectorAll('div[data-hopp-screen]');
+    for (var i = 0; i < cards.length; i++) { pause(cards[i]); io.unobserve(cards[i]); io.observe(cards[i]); }
+  });
 })();
