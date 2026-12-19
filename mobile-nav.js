@@ -895,3 +895,28 @@
     for (var i = 0; i < cards.length; i++) { pause(cards[i]); io.unobserve(cards[i]); io.observe(cards[i]); }
   });
 })();
+
+
+/* eden merch: the three tees switch every second. All three pictures are
+   already stacked and loaded, so a switch only changes which one is visible -
+   no reloading, no flash, no jump. */
+(function () {
+  var STEP = 1000;
+  function start(box) {
+    if (box._teesOn) return; box._teesOn = true;
+    var imgs = box.querySelectorAll('img');
+    if (imgs.length < 2) return;
+    var i = 0;
+    setInterval(function () {
+      if (!box.isConnected) return;
+      i = (i + 1) % imgs.length;
+      for (var k = 0; k < imgs.length; k++) imgs[k].style.opacity = k === i ? '1' : '0';
+    }, STEP);
+  }
+  function scan() {
+    var list = document.querySelectorAll('div[data-eden-tees-cycle]');
+    for (var k = 0; k < list.length; k++) start(list[k]);
+  }
+  scan();
+  if (window.MutationObserver) new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+})();

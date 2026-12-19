@@ -693,3 +693,35 @@ div[data-fm-title], div[data-fm-desc], div[data-fm-nav] { display: none; }
   div[data-vccollage] img[src*="coffee"] { grid-column: 2 !important; }
   div[data-vccollage] [data-vcfill]:has(img[src*="lumi"]) { grid-column: 2 !important; aspect-ratio: 1; height: auto; }
 }
+@media (max-width: 700px) {
+  /* eden: the June brochure mockup sits right under the brochures, full width like the sky picture */
+  div[data-eden-june-row] { padding: 0 !important; margin-top: 14px !important; }
+  img[data-eden-june] { width: 100% !important; }
+}
+@media (max-width: 700px) {
+  /* eden brochures: the sky picture and the June mockup stack, the brochure animation follows */
+  div[data-eden-brochure-pair] { flex-direction: column !important; gap: 0 !important; width: 100% !important; }
+  div[data-eden-brochure-pair] > img { width: 100% !important; flex: none !important; }
+}
+@media (max-width: 700px) {
+  /* eden: the brochures caption now sits above the three covers */
+  body p[data-eden-cap="brochures"] { margin-top: 32px !important; }
+  body img[data-eden-covers] { margin-top: -26px !important; }
+}
+@media (max-width: 700px) {
+  /* eden on a phone: the same small gap between every brochure and merch picture */
+  body div[data-eden-brochure-row] { margin-top: 0 !important; }
+}
+@media (max-width: 700px) {
+  /* eden merch: the switching tees take the full width like the other merch pictures */
+  div[data-eden-merch] > div[data-eden-tees-cycle] { width: 100% !important; flex: none !important; }
+}
+@media (max-width: 700px) {
+  /* eden: the merch caption sits above the merch pictures, like the brochures one */
+  body p[data-eden-cap="merch"] { margin-top: 32px !important; }
+  body p[data-eden-cap="merch"] + div[data-eden-merch] { margin-top: -26px !important; }
+}
+@media (max-width: 700px) {
+  /* eden: the posters collage after the merch, full width */
+  img[data-eden-posters-collage] { width: 100% !important; }
+}
